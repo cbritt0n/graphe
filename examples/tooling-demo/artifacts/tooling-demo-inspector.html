@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>graphe tooling demo inspector</title>
+  <style>
+    :root {
+      --bg0: #0f1424;
+      --bg1: #1f2a44;
+      --panel: #ffffff;
+      --ink: #112240;
+      --edge: #8aa5d2;
+      --node: #ffd166;
+      --node-stroke: #ef476f;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      background: radial-gradient(circle at top left, var(--bg1), var(--bg0));
+      color: var(--panel);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+    }
+
+    .graph {
+      padding: 24px;
+    }
+
+    svg {
+      width: 100%;
+      height: calc(100vh - 48px);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .edge {
+      stroke: var(--edge);
+      stroke-width: 2;
+      opacity: 0.8;
+    }
+
+    .node circle {
+      fill: var(--node);
+      stroke: var(--node-stroke);
+      stroke-width: 2;
+      cursor: pointer;
+    }
+
+    .node text {
+      fill: var(--ink);
+      font-size: 10px;
+      pointer-events: none;
+      font-weight: 600;
+    }
+
+    aside {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      padding: 24px;
+      overflow: auto;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: #eef4ff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <section class="graph">
+    <svg viewBox="0 0 800 640" role="img" aria-label="graph inspector">
+      <line class="edge" x1="680" y1="320" x2="260.00000000000006" y2="562.4871130596429" />
+<line class="edge" x1="680" y1="320" x2="259.9999999999999" y2="77.51288694035722" />
+      <g class="node" data-node-id="ent_player"><circle cx="680" cy="320" r="20" /><text x="680" y="324" text-anchor="middle">ent_pl</text></g>
+<g class="node" data-node-id="cmp_player_position"><circle cx="260.00000000000006" cy="562.4871130596429" r="20" /><text x="260.00000000000006" y="566.4871130596429" text-anchor="middle">cmp_pl</text></g>
+<g class="node" data-node-id="cmp_player_velocity"><circle cx="259.9999999999999" cy="77.51288694035722" r="20" /><text x="259.9999999999999" y="81.51288694035722" text-anchor="middle">cmp_pl</text></g>
+    </svg>
+  </section>
+  <aside>
+    <h1>graphe tooling demo inspector</h1>
+    <p>nodes: 3 | edges: 2 | sequence: 3</p>
+    <h2>Selected node</h2>
+    <pre id="node-data">Click a node to inspect data.</pre>
+    <h2>Snapshot JSON</h2>
+    <pre>{
+  "nodeCount": 3,
+  "edgeCount": 2,
+  "sequence": 3
+}</pre>
+  </aside>
+  <script>
+    const graph = {"title":"graphe tooling demo inspector","nodes":[{"id":"ent_player","labels":["entity","playable"],"data":{"kind":"entity","name":"player"},"x":680,"y":320},{"id":"cmp_player_position","labels":["component","position"],"data":{"kind":"component","componentType":"position","schemaVersion":2,"payload":{"x":0.3111200852210944,"y":0.1888799147789056,"z":0}},"x":260.00000000000006,"y":562.4871130596429},{"id":"cmp_player_velocity","labels":["component","velocity"],"data":{"kind":"component","componentType":"velocity","schemaVersion":1,"payload":{"x":2,"y":1}},"x":259.9999999999999,"y":77.51288694035722}],"edges":[{"id":"edge_ent_player_cmp_player_position","from":"ent_player","to":"cmp_player_position","type":"has_component","data":{}},{"id":"edge_ent_player_cmp_player_velocity","from":"ent_player","to":"cmp_player_velocity","type":"has_component","data":{}}],"metrics":{"nodeCount":3,"edgeCount":2,"sequence":3}};
+    const nodeData = document.getElementById("node-data");
+    document.querySelectorAll(".node").forEach((element) => {
+      element.addEventListener("click", () => {
+        const nodeId = element.getAttribute("data-node-id");
+        const node = graph.nodes.find((entry) => entry.id === nodeId);
+        nodeData.textContent = JSON.stringify(node, null, 2);
+      });
+    });
+  </script>
+</body>
+</html>

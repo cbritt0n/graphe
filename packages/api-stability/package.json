@@ -1,0 +1,11 @@
+{
+  "name": "@graphe/api-stability",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "check": "tsx src/cli.ts"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@graphe/scaffold",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@graphe/plugin-sdk": "0.1.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/runtime" },
+    { "path": "packages/adapter-memory-graph" },
+    { "path": "packages/adapter-file-graph" },
+    { "path": "packages/adapter-neo4j" },
+    { "path": "packages/plugin-sdk" },
+    { "path": "packages/schema-tools" },
+    { "path": "packages/inspector" },
+    { "path": "packages/editor-bridge" },
+    { "path": "packages/authoring-commands" },
+    { "path": "packages/networking" },
+    { "path": "packages/asset-pipeline" },
+    { "path": "packages/rendering-hooks" },
+    { "path": "packages/compatibility" },
+    { "path": "packages/scaffold" },
+    { "path": "packages/api-stability" },
+    { "path": "packages/migration-runner" },
+    { "path": "packages/test-harness" },
+    { "path": "benchmarks/scale" },
+    { "path": "examples/tooling-demo" },
+    { "path": "examples/milestone4-demo" },
+    { "path": "examples/hello-world" }
+  ]
+}

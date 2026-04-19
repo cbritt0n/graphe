@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "componentType": "transform",
+      "fromVersion": 1,
+      "toVersion": 2,
+      "setDefaults": {
+        "z": 0
+      }
+    }
+  ]
+}

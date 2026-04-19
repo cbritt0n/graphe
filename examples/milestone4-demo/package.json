@@ -1,0 +1,16 @@
+{
+  "name": "@graphe/example-milestone4-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/asset-pipeline": "0.1.0",
+    "@graphe/networking": "0.1.0",
+    "@graphe/rendering-hooks": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

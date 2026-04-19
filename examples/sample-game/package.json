@@ -1,0 +1,13 @@
+{
+  "name": "@game/sample-game",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "dev": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

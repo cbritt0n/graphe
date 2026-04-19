@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "sceneName": "tooling_demo_final",
+  "metadata": {
+    "framesSimulated": 5
+  },
+  "entities": [
+    {
+      "id": "ent_player",
+      "tags": [
+        "playable"
+      ],
+      "data": {
+        "kind": "entity",
+        "name": "player"
+      },
+      "components": [
+        {
+          "id": "cmp_player_position",
+          "componentType": "position",
+          "schemaVersion": 2,
+          "payload": {
+            "x": 0.3111200852210944,
+            "y": 0.1888799147789056,
+            "z": 0
+          }
+        },
+        {
+          "id": "cmp_player_velocity",
+          "componentType": "velocity",
+          "schemaVersion": 1,
+          "payload": {
+            "x": 2,
+            "y": 1
+          }
+        }
+      ]
+    }
+  ]
+}

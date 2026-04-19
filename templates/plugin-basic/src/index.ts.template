@@ -1,0 +1,25 @@
+import { definePlugin } from "@graphe/plugin-sdk";
+
+export const plugin = definePlugin({
+  manifest: {
+    id: "__PLUGIN_ID__",
+    name: "__PLUGIN_NAME__",
+    version: "__PLUGIN_VERSION__"
+  },
+  systems: [
+    {
+      name: "__PLUGIN_ID___system",
+      phase: "simulation",
+      run(world, dt) {
+        const matches = world.queryEntities(["position"]);
+        for (const match of matches) {
+          const position = match.components.position;
+          world.updateComponent(position.componentId, (current) => ({
+            ...current,
+            x: Number(current.x ?? 0) + dt
+          }));
+        }
+      }
+    }
+  ]
+});

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>new_scene</title>
+  <style>
+    :root {
+      --bg0: #0f1424;
+      --bg1: #1f2a44;
+      --panel: #ffffff;
+      --ink: #112240;
+      --edge: #8aa5d2;
+      --node: #ffd166;
+      --node-stroke: #ef476f;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      background: radial-gradient(circle at top left, var(--bg1), var(--bg0));
+      color: var(--panel);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+    }
+
+    .graph {
+      padding: 24px;
+    }
+
+    svg {
+      width: 100%;
+      height: calc(100vh - 48px);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .edge {
+      stroke: var(--edge);
+      stroke-width: 2;
+      opacity: 0.8;
+    }
+
+    .node circle {
+      fill: var(--node);
+      stroke: var(--node-stroke);
+      stroke-width: 2;
+      cursor: pointer;
+    }
+
+    .node text {
+      fill: var(--ink);
+      font-size: 10px;
+      pointer-events: none;
+      font-weight: 600;
+    }
+
+    aside {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      padding: 24px;
+      overflow: auto;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: #eef4ff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <section class="graph">
+    <svg viewBox="0 0 800 640" role="img" aria-label="graph inspector">
+      
+      
+    </svg>
+  </section>
+  <aside>
+    <h1>new_scene</h1>
+    <p>nodes: 0 | edges: 0 | sequence: 0</p>
+    <h2>Selected node</h2>
+    <pre id="node-data">Click a node to inspect data.</pre>
+    <h2>Snapshot JSON</h2>
+    <pre>{
+  "nodeCount": 0,
+  "edgeCount": 0,
+  "sequence": 0
+}</pre>
+  </aside>
+  <script>
+    const graph = {"title":"new_scene","nodes":[],"edges":[],"metrics":{"nodeCount":0,"edgeCount":0,"sequence":0}};
+    const nodeData = document.getElementById("node-data");
+    document.querySelectorAll(".node").forEach((element) => {
+      element.addEventListener("click", () => {
+        const nodeId = element.getAttribute("data-node-id");
+        const node = graph.nodes.find((entry) => entry.id === nodeId);
+        nodeData.textContent = JSON.stringify(node, null, 2);
+      });
+    });
+  </script>
+</body>
+</html>

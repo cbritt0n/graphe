@@ -1,0 +1,20 @@
+{
+  "policyVersion": 1,
+  "engineVersion": "0.1.0",
+  "rules": [
+    { "packageName": "@graphe/core", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/runtime", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/adapter-memory-graph", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/adapter-file-graph", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/adapter-neo4j", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/plugin-sdk", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/schema-tools", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/inspector", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/editor-bridge", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/authoring-commands", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/networking", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/asset-pipeline", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/rendering-hooks", "minVersion": "0.1.0", "maxMajor": 0 },
+    { "packageName": "@graphe/compatibility", "minVersion": "0.1.0", "maxMajor": 0 }
+  ]
+}

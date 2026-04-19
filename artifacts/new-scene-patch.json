@@ -1,0 +1,27 @@
+{
+  "operations": [
+    {
+      "op": "upsertEntity",
+      "entity": {
+        "id": "ent_demo",
+        "tags": ["playable"],
+        "data": {
+          "kind": "entity",
+          "name": "demo"
+        },
+        "components": [
+          {
+            "id": "cmp_demo_transform",
+            "componentType": "transform",
+            "schemaVersion": 1,
+            "payload": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

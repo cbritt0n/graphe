@@ -1,0 +1,41 @@
+{
+  "sequence": 1,
+  "nodes": [
+    {
+      "id": "ent_demo",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "entity",
+        "name": "demo"
+      }
+    },
+    {
+      "id": "cmp_transform",
+      "labels": [
+        "component",
+        "transform"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "transform",
+        "schemaVersion": 2,
+        "payload": {
+          "x": 1,
+          "y": 2,
+          "z": 0
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_demo",
+      "from": "ent_demo",
+      "to": "cmp_transform",
+      "type": "has_component",
+      "data": {}
+    }
+  ]
+}

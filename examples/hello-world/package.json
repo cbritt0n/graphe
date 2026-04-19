@@ -1,0 +1,14 @@
+{
+  "name": "@graphe/example-hello",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

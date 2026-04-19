@@ -1,0 +1,8 @@
+{
+  "name": "@game/content-sample-content",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo content-pack"
+  }
+}

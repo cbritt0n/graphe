@@ -1,0 +1,18 @@
+{
+  "name": "@graphe/benchmark-scale",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "bench:10k": "tsx src/run.ts --entities 10000 --ticks 10",
+    "bench:100k": "tsx src/run.ts --entities 100000 --ticks 3",
+    "stress:10k": "tsx src/stress.ts --entities 10000 --ticks 6",
+    "stress:100k": "tsx src/stress.ts --entities 100000 --ticks 2",
+    "determinism:10k": "tsx src/determinism.ts --entities 10000 --ticks 8",
+    "gate": "tsx src/gate.ts"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

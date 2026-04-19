@@ -1,0 +1,40 @@
+{
+  "name": "graphe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Graph-first game engine workspace",
+  "workspaces": [
+    "packages/*",
+    "benchmarks/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run --workspaces build",
+    "typecheck": "tsc -b tsconfig.json",
+    "dev:hello": "npm --workspace @graphe/example-hello run dev",
+    "bench:10k": "npm --workspace @graphe/benchmark-scale run bench:10k",
+    "bench:100k": "npm --workspace @graphe/benchmark-scale run bench:100k",
+    "stress:10k": "npm --workspace @graphe/benchmark-scale run stress:10k",
+    "stress:100k": "npm --workspace @graphe/benchmark-scale run stress:100k",
+    "determinism:10k": "npm --workspace @graphe/benchmark-scale run determinism:10k",
+    "bench:gate": "npm --workspace @graphe/benchmark-scale run gate",
+    "test:neo4j": "npm --workspace @graphe/adapter-neo4j run test:integration",
+    "dev:tooling": "npm --workspace @graphe/example-tooling-demo run dev",
+    "authoring": "npm --workspace @graphe/authoring-commands run cli --",
+    "authoring:new": "npm run authoring -- scene:new --out ./artifacts/new-scene.json --name new_scene",
+    "authoring:inspect": "npm run authoring -- scene:inspect --scene ./artifacts/new-scene.json --out ./artifacts/new-scene-inspector.html --title new_scene",
+    "authoring:patch": "npm run authoring -- scene:patch --scene ./artifacts/new-scene.json --patch ./artifacts/new-scene-patch.json --out ./artifacts/new-scene.json",
+    "dev:milestone4": "npm --workspace @graphe/example-milestone4-demo run dev",
+    "compat:check": "npm --workspace @graphe/compatibility run check -- --workspace . --policy ./compatibility-policy.json",
+    "scaffold": "node ./node_modules/tsx/dist/cli.mjs ./packages/scaffold/src/cli.ts",
+    "scaffold:game": "npm run scaffold -- --kind game --name sample-game --out .",
+    "api:stability": "node ./node_modules/tsx/dist/cli.mjs ./packages/api-stability/src/cli.ts --policy ./api-stability-policy.json",
+    "migrate:sample": "node ./node_modules/tsx/dist/cli.mjs ./packages/migration-runner/src/cli.ts --snapshot ./artifacts/sample-snapshot.json --plan ./artifacts/sample-migration-plan.json --out ./artifacts/sample-snapshot.migrated.json",
+    "harness:smoke": "node ./node_modules/tsx/dist/cli.mjs ./scripts/harness-smoke.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}

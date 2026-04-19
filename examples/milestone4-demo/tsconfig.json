@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../../packages/runtime" },
+    { "path": "../../packages/adapter-memory-graph" },
+    { "path": "../../packages/networking" },
+    { "path": "../../packages/asset-pipeline" },
+    { "path": "../../packages/rendering-hooks" }
+  ],
+  "include": ["src/**/*"]
+}

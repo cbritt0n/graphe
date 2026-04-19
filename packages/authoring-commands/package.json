@@ -1,0 +1,16 @@
+{
+  "name": "@graphe/authoring-commands",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/editor-bridge": "0.1.0",
+    "@graphe/inspector": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@graphe/example-tooling-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/editor-bridge": "0.1.0",
+    "@graphe/inspector": "0.1.0",
+    "@graphe/plugin-sdk": "0.1.0",
+    "@graphe/runtime": "0.1.0",
+    "@graphe/schema-tools": "0.1.0"
+  }
+}

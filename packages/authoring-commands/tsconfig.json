@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../adapter-memory-graph" },
+    { "path": "../runtime" },
+    { "path": "../editor-bridge" },
+    { "path": "../inspector" }
+  ],
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,20 @@
+import { AuthoritativeServer, ClientPredictor } from "@graphe/networking";
+
+type State = { x: number; y: number };
+type Input = { dx: number; dy: number };
+
+const reducer = (state: State, input: Input): State => ({
+  x: state.x + input.dx,
+  y: state.y + input.dy
+});
+
+const server = new AuthoritativeServer(reducer, { x: 0, y: 0 }, 30);
+const client = new ClientPredictor(reducer, { x: 0, y: 0 }, 0, 30);
+
+client.pushLocalInput(1, { dx: 1, dy: 0 });
+server.enqueueInput(1, { dx: 1, dy: 0 });
+
+const authoritative = server.advanceTo(1);
+client.reconcile(authoritative);
+
+console.log("multiplayer template ready", authoritative);

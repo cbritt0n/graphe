@@ -1,0 +1,20 @@
+import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
+import { Engine, World } from "@graphe/runtime";
+
+async function main(): Promise<void> {
+  const world = new World(new InMemoryGraphStorage());
+  const engine = new Engine(world, { fixedDeltaTime: 1 / 60, seed: 3 });
+
+  const entityId = world.createEntity({ name: "player_3d" });
+  world.addComponent(entityId, "transform", { x: 0, y: 1, z: 0 });
+  world.addComponent(entityId, "mesh", { id: "asset_mesh_player" });
+  world.addComponent(entityId, "material", { id: "asset_mat_player" });
+
+  await engine.advance(1 / 60);
+  console.log("3D template ready");
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

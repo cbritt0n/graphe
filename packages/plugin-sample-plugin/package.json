@@ -1,0 +1,11 @@
+{
+  "name": "@game/plugin-sample-plugin",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/plugin-sdk": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

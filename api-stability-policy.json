@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "packages": [
+    { "packageName": "@graphe/core", "tier": "lts" },
+    { "packageName": "@graphe/runtime", "tier": "stable" },
+    { "packageName": "@graphe/adapter-memory-graph", "tier": "stable" },
+    { "packageName": "@graphe/adapter-file-graph", "tier": "stable" },
+    { "packageName": "@graphe/adapter-neo4j", "tier": "experimental" },
+    { "packageName": "@graphe/plugin-sdk", "tier": "stable" },
+    { "packageName": "@graphe/schema-tools", "tier": "stable" },
+    { "packageName": "@graphe/inspector", "tier": "experimental" },
+    { "packageName": "@graphe/editor-bridge", "tier": "stable" },
+    { "packageName": "@graphe/authoring-commands", "tier": "experimental" },
+    { "packageName": "@graphe/networking", "tier": "experimental" },
+    { "packageName": "@graphe/asset-pipeline", "tier": "experimental" },
+    { "packageName": "@graphe/rendering-hooks", "tier": "experimental" },
+    { "packageName": "@graphe/compatibility", "tier": "stable" },
+    { "packageName": "@graphe/scaffold", "tier": "experimental" },
+    { "packageName": "@graphe/api-stability", "tier": "stable" },
+    { "packageName": "@graphe/migration-runner", "tier": "experimental" },
+    { "packageName": "@graphe/test-harness", "tier": "stable" }
+  ]
+}
