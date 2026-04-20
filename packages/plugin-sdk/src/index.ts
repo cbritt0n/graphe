@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\plugin-sdk\src\index.ts implements graphe source behavior for this module.
+ */
 import type { Engine, EnginePlugin, EngineSystem } from "@graphe/runtime";
 
 export interface PluginManifest {
@@ -24,11 +27,23 @@ export interface GraphePlugin extends EnginePlugin {
   manifest: PluginManifest;
 }
 
+/**
+ * Functionality: Executes the function `definePlugin` for this module.
+ * Parameters:
+ * - definition (PluginDefinition): input used by this function.
+ * Output: GraphePlugin.
+ */
 export function definePlugin(definition: PluginDefinition): GraphePlugin {
   return {
     name: definition.manifest.id,
     manifest: definition.manifest,
-    register(engine: Engine): void {
+        /**
+     * Functionality: Executes the method `register` for this module.
+     * Parameters:
+     * - engine (Engine): input used by this method.
+     * Output: no value (void).
+     */
+register(engine: Engine): void {
       for (const system of definition.systems ?? []) {
         engine.registerSystem(system);
       }
@@ -47,7 +62,13 @@ export function definePlugin(definition: PluginDefinition): GraphePlugin {
 export class PluginRegistry {
   private readonly plugins = new Map<string, GraphePlugin>();
 
-  register(plugin: GraphePlugin): void {
+    /**
+   * Functionality: Executes the method `register` for this module.
+   * Parameters:
+   * - plugin (GraphePlugin): input used by this method.
+   * Output: no value (void).
+   */
+register(plugin: GraphePlugin): void {
     const id = plugin.manifest.id;
     if (this.plugins.has(id)) {
       throw new Error(`Plugin ${id} is already registered.`);
@@ -56,20 +77,36 @@ export class PluginRegistry {
     this.plugins.set(id, plugin);
   }
 
-  list(): GraphePlugin[] {
+    /**
+   * Functionality: Executes the method `list` for this module.
+   * Parameters: none.
+   * Output: GraphePlugin[].
+   */
+list(): GraphePlugin[] {
     return Array.from(this.plugins.values()).sort((left, right) =>
       left.manifest.id.localeCompare(right.manifest.id)
     );
   }
 
-  installAll(engine: Engine): void {
+    /**
+   * Functionality: Executes the method `installAll` for this module.
+   * Parameters:
+   * - engine (Engine): input used by this method.
+   * Output: no value (void).
+   */
+installAll(engine: Engine): void {
     const ordered = this.resolveDependencyOrder();
     for (const plugin of ordered) {
       engine.registerPlugin(plugin);
     }
   }
 
-  private resolveDependencyOrder(): GraphePlugin[] {
+    /**
+   * Functionality: Executes the method `resolveDependencyOrder` for this module.
+   * Parameters: none.
+   * Output: GraphePlugin[].
+   */
+private resolveDependencyOrder(): GraphePlugin[] {
     const incoming = new Map<string, number>();
     const adjacency = new Map<string, string[]>();
 
@@ -126,3 +163,4 @@ export class PluginRegistry {
     return ordered;
   }
 }
+

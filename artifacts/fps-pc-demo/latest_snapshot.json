@@ -1,0 +1,562 @@
+{
+  "sequence": 46,
+  "nodes": [
+    {
+      "id": "ent_1",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "fps_player",
+        "name": "alpha",
+        "externalId": "alpha"
+      }
+    },
+    {
+      "id": "cmp_2",
+      "labels": [
+        "component",
+        "fps_character"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_character",
+        "payload": {
+          "walkSpeed": 5,
+          "sprintSpeed": 8,
+          "jumpSpeed": 5,
+          "gravity": 18,
+          "grounded": false
+        }
+      }
+    },
+    {
+      "id": "cmp_4",
+      "labels": [
+        "component",
+        "fps_transform"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_transform",
+        "payload": {
+          "x": -6.737624403278508,
+          "y": 0.32500000000000073,
+          "z": 7.105794006691649,
+          "yawDegrees": 269.0999999999932,
+          "pitchDegrees": 0
+        }
+      }
+    },
+    {
+      "id": "cmp_6",
+      "labels": [
+        "component",
+        "fps_velocity"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_velocity",
+        "payload": {
+          "x": -1.057471163001595,
+          "y": -3.6999999999999975,
+          "z": -4.8868962276091015
+        }
+      }
+    },
+    {
+      "id": "cmp_8",
+      "labels": [
+        "component",
+        "fps_input"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_input",
+        "payload": {
+          "moveForward": 1,
+          "moveRight": -0.2,
+          "lookYawDelta": 0.9,
+          "lookPitchDelta": 0,
+          "sprint": false,
+          "jump": false,
+          "fire": false
+        }
+      }
+    },
+    {
+      "id": "cmp_10",
+      "labels": [
+        "component",
+        "fps_health"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_health",
+        "payload": {
+          "current": 100,
+          "max": 100,
+          "alive": true
+        }
+      }
+    },
+    {
+      "id": "cmp_12",
+      "labels": [
+        "component",
+        "fps_weapon"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_weapon",
+        "payload": {
+          "weaponId": "assault_rifle",
+          "damage": 24,
+          "rangeMeters": 85,
+          "fireIntervalMs": 90,
+          "spreadDegrees": 2,
+          "lastShotAtMs": 4899.999999999988,
+          "shotsFired": 50
+        }
+      }
+    },
+    {
+      "id": "cmp_14",
+      "labels": [
+        "component",
+        "fps_spawn"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_spawn",
+        "payload": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "yawDegrees": 0,
+          "pitchDegrees": 0
+        }
+      }
+    },
+    {
+      "id": "cmp_16",
+      "labels": [
+        "component",
+        "fps_team"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_team",
+        "payload": {
+          "teamId": "blue"
+        }
+      }
+    },
+    {
+      "id": "ent_18",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "fps_player",
+        "name": "bravo",
+        "externalId": "bravo"
+      }
+    },
+    {
+      "id": "cmp_19",
+      "labels": [
+        "component",
+        "fps_character"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_character",
+        "payload": {
+          "walkSpeed": 5,
+          "sprintSpeed": 8,
+          "jumpSpeed": 5,
+          "gravity": 18,
+          "grounded": true
+        }
+      }
+    },
+    {
+      "id": "cmp_21",
+      "labels": [
+        "component",
+        "fps_transform"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_transform",
+        "payload": {
+          "x": 13.846503043300253,
+          "y": 0,
+          "z": 19.970140129943598,
+          "yawDegrees": 30.5,
+          "pitchDegrees": 0
+        }
+      }
+    },
+    {
+      "id": "cmp_23",
+      "labels": [
+        "component",
+        "fps_velocity"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_velocity",
+        "payload": {
+          "x": 4.9882130290557445,
+          "y": 0,
+          "z": 0.34311918739486713
+        }
+      }
+    },
+    {
+      "id": "cmp_25",
+      "labels": [
+        "component",
+        "fps_input"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_input",
+        "payload": {
+          "moveForward": 0.8,
+          "moveRight": -0.4,
+          "lookYawDelta": -0.5,
+          "lookPitchDelta": 0,
+          "sprint": false,
+          "jump": false,
+          "fire": false
+        }
+      }
+    },
+    {
+      "id": "cmp_27",
+      "labels": [
+        "component",
+        "fps_health"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_health",
+        "payload": {
+          "current": 100,
+          "max": 100,
+          "alive": true
+        }
+      }
+    },
+    {
+      "id": "cmp_29",
+      "labels": [
+        "component",
+        "fps_weapon"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_weapon",
+        "payload": {
+          "weaponId": "burst_rifle",
+          "damage": 28,
+          "rangeMeters": 70,
+          "fireIntervalMs": 140,
+          "spreadDegrees": 3,
+          "lastShotAtMs": 4949.999999999988,
+          "shotsFired": 28
+        }
+      }
+    },
+    {
+      "id": "cmp_31",
+      "labels": [
+        "component",
+        "fps_spawn"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_spawn",
+        "payload": {
+          "x": 18,
+          "y": 0,
+          "z": 4,
+          "yawDegrees": 180,
+          "pitchDegrees": 0
+        }
+      }
+    },
+    {
+      "id": "cmp_33",
+      "labels": [
+        "component",
+        "fps_team"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_team",
+        "payload": {
+          "teamId": "red"
+        }
+      }
+    },
+    {
+      "id": "ent_35",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "fps_map_node",
+        "nodeId": "arena_spawn_blue",
+        "title": "Blue Spawn"
+      }
+    },
+    {
+      "id": "cmp_36",
+      "labels": [
+        "component",
+        "fps_map_node"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_map_node",
+        "payload": {
+          "nodeId": "arena_spawn_blue",
+          "title": "Blue Spawn",
+          "tags": [
+            "spawn",
+            "team_blue"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ent_38",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "fps_map_node",
+        "nodeId": "arena_mid_lane",
+        "title": "Mid Lane"
+      }
+    },
+    {
+      "id": "cmp_39",
+      "labels": [
+        "component",
+        "fps_map_node"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_map_node",
+        "payload": {
+          "nodeId": "arena_mid_lane",
+          "title": "Mid Lane",
+          "tags": [
+            "combat",
+            "lane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ent_41",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "fps_map_node",
+        "nodeId": "arena_spawn_red",
+        "title": "Red Spawn"
+      }
+    },
+    {
+      "id": "cmp_42",
+      "labels": [
+        "component",
+        "fps_map_node"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "fps_map_node",
+        "payload": {
+          "nodeId": "arena_spawn_red",
+          "title": "Red Spawn",
+          "tags": [
+            "spawn",
+            "team_red"
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_3",
+      "from": "ent_1",
+      "to": "cmp_2",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_5",
+      "from": "ent_1",
+      "to": "cmp_4",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_7",
+      "from": "ent_1",
+      "to": "cmp_6",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_9",
+      "from": "ent_1",
+      "to": "cmp_8",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_11",
+      "from": "ent_1",
+      "to": "cmp_10",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_13",
+      "from": "ent_1",
+      "to": "cmp_12",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_15",
+      "from": "ent_1",
+      "to": "cmp_14",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_17",
+      "from": "ent_1",
+      "to": "cmp_16",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_20",
+      "from": "ent_18",
+      "to": "cmp_19",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_22",
+      "from": "ent_18",
+      "to": "cmp_21",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_24",
+      "from": "ent_18",
+      "to": "cmp_23",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_26",
+      "from": "ent_18",
+      "to": "cmp_25",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_28",
+      "from": "ent_18",
+      "to": "cmp_27",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_30",
+      "from": "ent_18",
+      "to": "cmp_29",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_32",
+      "from": "ent_18",
+      "to": "cmp_31",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_34",
+      "from": "ent_18",
+      "to": "cmp_33",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_37",
+      "from": "ent_35",
+      "to": "cmp_36",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_40",
+      "from": "ent_38",
+      "to": "cmp_39",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "edge_43",
+      "from": "ent_41",
+      "to": "cmp_42",
+      "type": "has_component",
+      "data": {}
+    },
+    {
+      "id": "fps_edge_44",
+      "from": "ent_35",
+      "to": "ent_38",
+      "type": "fps_map_link",
+      "data": {
+        "kind": "spawn_route",
+        "cost": 1
+      }
+    },
+    {
+      "id": "fps_edge_45",
+      "from": "ent_38",
+      "to": "ent_41",
+      "type": "fps_map_link",
+      "data": {
+        "kind": "line_of_sight",
+        "cost": 1
+      }
+    },
+    {
+      "id": "fps_edge_46",
+      "from": "ent_41",
+      "to": "ent_38",
+      "type": "fps_map_link",
+      "data": {
+        "kind": "cover_route",
+        "cost": 1.25
+      }
+    }
+  ]
+}

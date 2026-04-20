@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\inspector\src\index.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { GraphSnapshot } from "@graphe/core";
@@ -14,6 +17,12 @@ interface PositionedNode {
   y: number;
 }
 
+/**
+ * Functionality: Executes the function `layoutNodes` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: PositionedNode[].
+ */
 function layoutNodes(snapshot: GraphSnapshot): PositionedNode[] {
   const radius = 280;
   const centerX = 400;
@@ -32,6 +41,13 @@ function layoutNodes(snapshot: GraphSnapshot): PositionedNode[] {
   });
 }
 
+/**
+ * Functionality: Executes the function `renderInspectorHtml` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * - options (InspectorRenderOptions): input used by this function.
+ * Output: string.
+ */
 export function renderInspectorHtml(snapshot: GraphSnapshot, options: InspectorRenderOptions = {}): string {
   const title = options.title ?? "graphe inspector";
   const nodes = layoutNodes(snapshot);
@@ -176,8 +192,17 @@ export function renderInspectorHtml(snapshot: GraphSnapshot, options: InspectorR
 </html>`;
 }
 
+/**
+ * Functionality: Executes the function `writeInspectorHtmlFile` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * - snapshot (GraphSnapshot): input used by this function.
+ * - options (InspectorRenderOptions): input used by this function.
+ * Output: no value (void).
+ */
 export function writeInspectorHtmlFile(filePath: string, snapshot: GraphSnapshot, options: InspectorRenderOptions = {}): void {
   const html = renderInspectorHtml(snapshot, options);
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, html, "utf8");
 }
+

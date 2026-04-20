@@ -1,0 +1,33 @@
+{
+  "traceEvents": [
+    {
+      "name": "engine_frames",
+      "cat": "runtime",
+      "ph": "B",
+      "ts": 174.9506
+    },
+    {
+      "name": "engine_frames",
+      "cat": "runtime",
+      "ph": "E",
+      "ts": 182.0187
+    },
+    {
+      "name": "engine_frames",
+      "cat": "runtime",
+      "ph": "X",
+      "ts": 174.9506,
+      "dur": 7.068099999999987
+    },
+    {
+      "name": "post_frames",
+      "cat": "runtime",
+      "ph": "i",
+      "ts": 182.0395,
+      "args": {
+        "frameCount": 4
+      }
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

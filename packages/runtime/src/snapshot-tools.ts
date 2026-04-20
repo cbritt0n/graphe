@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\snapshot-tools.ts implements graphe source behavior for this module.
+ */
 import type { GraphEdge, GraphSnapshot } from "@graphe/core";
 
 export interface GraphSnapshotDiff {
@@ -9,6 +12,12 @@ export interface GraphSnapshotDiff {
   changedEdgeIds: string[];
 }
 
+/**
+ * Functionality: Executes the function `stableStringify` for this module.
+ * Parameters:
+ * - value (unknown): input used by this function.
+ * Output: string.
+ */
 function stableStringify(value: unknown): string {
   if (value === null || typeof value !== "object") {
     return JSON.stringify(value);
@@ -23,6 +32,12 @@ function stableStringify(value: unknown): string {
   return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(objectValue[key])}`).join(",")}}`;
 }
 
+/**
+ * Functionality: Executes the function `hashFNV1aHex` for this module.
+ * Parameters:
+ * - input (string): input used by this function.
+ * Output: string.
+ */
 function hashFNV1aHex(input: string): string {
   let hash = 0x811c9dc5;
   for (let i = 0; i < input.length; i += 1) {
@@ -33,6 +48,12 @@ function hashFNV1aHex(input: string): string {
   return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
+/**
+ * Functionality: Executes the function `canonicalizeSnapshot` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: GraphSnapshot.
+ */
 export function canonicalizeSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
   return {
     sequence: snapshot.sequence,
@@ -55,6 +76,13 @@ export function canonicalizeSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
   };
 }
 
+/**
+ * Functionality: Executes the function `sameEdge` for this module.
+ * Parameters:
+ * - left (GraphEdge<Record<string, unknown>>): input used by this function.
+ * - right (GraphEdge<Record<string, unknown>>): input used by this function.
+ * Output: boolean.
+ */
 function sameEdge(left: GraphEdge<Record<string, unknown>>, right: GraphEdge<Record<string, unknown>>): boolean {
   return (
     left.id === right.id &&
@@ -65,11 +93,24 @@ function sameEdge(left: GraphEdge<Record<string, unknown>>, right: GraphEdge<Rec
   );
 }
 
+/**
+ * Functionality: Executes the function `hashSnapshot` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: string.
+ */
 export function hashSnapshot(snapshot: GraphSnapshot): string {
   const canonical = canonicalizeSnapshot(snapshot);
   return hashFNV1aHex(stableStringify(canonical));
 }
 
+/**
+ * Functionality: Executes the function `diffSnapshots` for this module.
+ * Parameters:
+ * - fromSnapshot (GraphSnapshot): input used by this function.
+ * - toSnapshot (GraphSnapshot): input used by this function.
+ * Output: GraphSnapshotDiff.
+ */
 export function diffSnapshots(fromSnapshot: GraphSnapshot, toSnapshot: GraphSnapshot): GraphSnapshotDiff {
   const fromCanonical = canonicalizeSnapshot(fromSnapshot);
   const toCanonical = canonicalizeSnapshot(toSnapshot);
@@ -123,3 +164,4 @@ export function diffSnapshots(fromSnapshot: GraphSnapshot, toSnapshot: GraphSnap
     changedEdgeIds
   };
 }
+

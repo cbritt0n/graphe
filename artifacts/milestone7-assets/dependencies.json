@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "dependencies": [
+    {
+      "fromAssetId": "asset_materials_player.material",
+      "toAssetId": "asset_textures_player.png",
+      "reason": "uses_texture"
+    },
+    {
+      "fromAssetId": "asset_materials_player.material",
+      "toAssetId": "asset_meshes_player.gltf",
+      "reason": "uses_mesh"
+    }
+  ]
+}

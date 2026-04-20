@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\world.ts implements graphe source behavior for this module.
+ */
 import type { GraphNode, GraphSnapshot, GraphSnapshotStore, GraphStorage } from "@graphe/core";
 import { QueryPlanner } from "./query-planner";
 
@@ -31,26 +34,55 @@ export interface EntityQueryResult {
 export class World {
   private readonly planner: QueryPlanner;
 
-  constructor(private readonly graph: GraphStorage, planner?: QueryPlanner) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - graph (GraphStorage): input used by this constructor.
+   * - planner (QueryPlanner): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(private readonly graph: GraphStorage, planner?: QueryPlanner) {
     this.planner = planner ?? new QueryPlanner(graph);
   }
 
-  getGraphStorage(): GraphStorage {
+    /**
+   * Functionality: Executes the method `getGraphStorage` for this module.
+   * Parameters: none.
+   * Output: GraphStorage.
+   */
+getGraphStorage(): GraphStorage {
     return this.graph;
   }
 
-  exportSnapshot(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `exportSnapshot` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+exportSnapshot(): GraphSnapshot {
     const snapshotStore = this.getSnapshotStore();
     return snapshotStore.exportSnapshot();
   }
 
-  importSnapshot(snapshot: GraphSnapshot): void {
+    /**
+   * Functionality: Executes the method `importSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+importSnapshot(snapshot: GraphSnapshot): void {
     const snapshotStore = this.getSnapshotStore();
     snapshotStore.importSnapshot(snapshot);
     this.planner.invalidate();
   }
 
-  createEntity(initialData: Record<string, unknown> = {}): string {
+    /**
+   * Functionality: Executes the method `createEntity` for this module.
+   * Parameters:
+   * - initialData (Record<string, unknown>): input used by this method.
+   * Output: string.
+   */
+createEntity(initialData: Record<string, unknown> = {}): string {
     const entityId = this.graph.generateId("ent");
     this.graph.putNode<EntityData>({
       id: entityId,
@@ -63,7 +95,15 @@ export class World {
     return entityId;
   }
 
-  addComponent<TPayload extends Record<string, unknown>>(
+    /**
+   * Functionality: Executes the method `addComponent` for this module.
+   * Parameters:
+   * - entityId (string): input used by this method.
+   * - componentType (string): input used by this method.
+   * - payload (TPayload): input used by this method.
+   * Output: string.
+   */
+addComponent<TPayload extends Record<string, unknown>>(
     entityId: string,
     componentType: string,
     payload: TPayload
@@ -94,7 +134,14 @@ export class World {
     return componentId;
   }
 
-  getComponent<TPayload extends Record<string, unknown>>(
+    /**
+   * Functionality: Executes the method `getComponent` for this module.
+   * Parameters:
+   * - entityId (string): input used by this method.
+   * - componentType (string): input used by this method.
+   * Output: ComponentSnapshot<TPayload> | undefined.
+   */
+getComponent<TPayload extends Record<string, unknown>>(
     entityId: string,
     componentType: string
   ): ComponentSnapshot<TPayload> | undefined {
@@ -110,7 +157,13 @@ export class World {
     return undefined;
   }
 
-  getComponents(entityId: string): ComponentSnapshot<Record<string, unknown>>[] {
+    /**
+   * Functionality: Executes the method `getComponents` for this module.
+   * Parameters:
+   * - entityId (string): input used by this method.
+   * Output: ComponentSnapshot<Record<string, unknown>>[].
+   */
+getComponents(entityId: string): ComponentSnapshot<Record<string, unknown>>[] {
     const edges = this.graph.findOutgoing(entityId, HAS_COMPONENT_EDGE);
     const components: ComponentSnapshot<Record<string, unknown>>[] = [];
 
@@ -124,7 +177,13 @@ export class World {
     return components;
   }
 
-  queryEntities(requiredComponents: string[]): EntityQueryResult[] {
+    /**
+   * Functionality: Executes the method `queryEntities` for this module.
+   * Parameters:
+   * - requiredComponents (string[]): input used by this method.
+   * Output: EntityQueryResult[].
+   */
+queryEntities(requiredComponents: string[]): EntityQueryResult[] {
     if (requiredComponents.length === 0) {
       return this.graph.findNodesByLabel<EntityData>(ENTITY_LABEL).map((entity) => ({
         entityId: entity.id,
@@ -197,7 +256,14 @@ export class World {
     return results;
   }
 
-  updateComponent<TPayload extends Record<string, unknown>>(
+    /**
+   * Functionality: Executes the method `updateComponent` for this module.
+   * Parameters:
+   * - componentId (string): input used by this method.
+   * - updater ((current: TPayload) => TPayload): input used by this method.
+   * Output: no value (void).
+   */
+updateComponent<TPayload extends Record<string, unknown>>(
     componentId: string,
     updater: (current: TPayload) => TPayload
   ): void {
@@ -216,7 +282,14 @@ export class World {
     });
   }
 
-  private toSnapshot<TPayload extends Record<string, unknown>>(
+    /**
+   * Functionality: Executes the method `toSnapshot` for this module.
+   * Parameters:
+   * - entityId (string): input used by this method.
+   * - componentId (string): input used by this method.
+   * Output: ComponentSnapshot<TPayload> | undefined.
+   */
+private toSnapshot<TPayload extends Record<string, unknown>>(
     entityId: string,
     componentId: string
   ): ComponentSnapshot<TPayload> | undefined {
@@ -233,7 +306,13 @@ export class World {
     };
   }
 
-  private assertEntityExists(entityId: string): GraphNode<EntityData> {
+    /**
+   * Functionality: Executes the method `assertEntityExists` for this module.
+   * Parameters:
+   * - entityId (string): input used by this method.
+   * Output: GraphNode<EntityData>.
+   */
+private assertEntityExists(entityId: string): GraphNode<EntityData> {
     const entity = this.graph.getNode<EntityData>(entityId);
     if (!entity || !entity.labels.includes(ENTITY_LABEL)) {
       throw new Error(`Entity ${entityId} not found.`);
@@ -242,7 +321,12 @@ export class World {
     return entity;
   }
 
-  private getSnapshotStore(): GraphSnapshotStore {
+    /**
+   * Functionality: Executes the method `getSnapshotStore` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshotStore.
+   */
+private getSnapshotStore(): GraphSnapshotStore {
     const candidate = this.graph as Partial<GraphSnapshotStore>;
     if (typeof candidate.exportSnapshot !== "function" || typeof candidate.importSnapshot !== "function") {
       throw new Error("World graph storage does not support snapshots.");
@@ -251,3 +335,4 @@ export class World {
     return candidate as GraphSnapshotStore;
   }
 }
+

@@ -1,9 +1,17 @@
+﻿/**
+ * Module overview: examples\hello-world\src\main.ts implements graphe source behavior for this module.
+ */
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import { Engine, type EngineSystem, World } from "@graphe/runtime";
 
 type Position = { x: number; y: number };
 type Velocity = { x: number; y: number };
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   const graph = new InMemoryGraphStorage();
   const world = new World(graph);
@@ -19,7 +27,15 @@ async function main(): Promise<void> {
   const movementSystem: EngineSystem = {
     name: "movement",
     phase: "simulation",
-    run(simWorld, dt, context) {
+        /**
+     * Functionality: Executes the method `run` for this module.
+     * Parameters:
+     * - simWorld (unknown): input used by this method.
+     * - dt (unknown): input used by this method.
+     * - context (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+run(simWorld, dt, context) {
       const matches = simWorld.queryEntities(["position", "velocity"]);
       const jitter = context.random.stream("hello_jitter");
 
@@ -41,7 +57,15 @@ async function main(): Promise<void> {
     name: "print_state",
     phase: "presentation",
     after: ["movement"],
-    run(simWorld, _dt, context) {
+        /**
+     * Functionality: Executes the method `run` for this module.
+     * Parameters:
+     * - simWorld (unknown): input used by this method.
+     * - _dt (unknown): input used by this method.
+     * - context (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+run(simWorld, _dt, context) {
       const position = simWorld.getComponent<Position>(playerId, "position");
       if (!position) {
         throw new Error("Player has no position component.");
@@ -64,3 +88,4 @@ async function main(): Promise<void> {
 main().catch((error) => {
   console.error(error);
 });
+

@@ -77,34 +77,54 @@ Evidence: see `docs/MILESTONE5_RESULTS.md` for command runs and outputs.
 
 ## Milestone 6: Multiplayer and Live Runtime Reliability
 
-- Add rollback netcode package integrating deterministic replay checks.
-- Add lag compensation helpers and state interpolation/extrapolation layers.
-- Add client authority guardrails and anti-cheat verification hooks.
-- Add network profiling tools (packet budget, RTT, jitter, frame drift).
-- Add server session orchestration and recovery APIs.
+- [x] Add rollback netcode package integrating deterministic replay checks.
+- [x] Add lag compensation helpers and state interpolation/extrapolation layers.
+- [x] Add client authority guardrails and anti-cheat verification hooks.
+- [x] Add network profiling tools (packet budget, RTT, jitter, frame drift).
+- [x] Add server session orchestration and recovery APIs.
+
+Status: implemented in `@graphe/rollback-netcode`, `@graphe/networking` reliability APIs, and `@graphe/example-milestone6-demo`.
+Evidence: see `docs/MILESTONE6_RESULTS.md` for command runs and outputs.
 
 ## Milestone 7: Content Pipeline and Build System
 
-- Add deterministic asset build cache with content-addressed outputs.
-- Add importers/transcoders for common pipelines (textures, meshes, audio).
-- Add dependency-aware incremental builds and hot-reload channels.
-- Add asset validation rules and CI checks.
-- Add packageable content bundles with versioned manifests.
+- [x] Add deterministic asset build cache with content-addressed outputs.
+- [x] Add importers/transcoders for common pipelines (textures, meshes, audio).
+- [x] Add dependency-aware incremental builds and hot-reload channels.
+- [x] Add asset validation rules and CI checks.
+- [x] Add packageable content bundles with versioned manifests.
+
+Status: implemented in `@graphe/asset-pipeline` (build cache/importers/incremental/hot-reload/validation/bundling) and `@graphe/example-milestone7-demo`.
+Evidence: see `docs/MILESTONE7_RESULTS.md` for command runs and outputs.
 
 ## Milestone 8: Observability, Toolchain, and Editor Ecosystem
 
-- Add runtime telemetry package (frame timings, memory, ECS query stats).
-- Add timeline profiler and trace export for deep frame debugging.
-- Add remote inspector service for live builds.
-- Add editor extension for graph/state visualization and command palette actions.
-- Add crash report and replay capture integration.
+- [x] Add runtime telemetry package (frame timings, memory, ECS query stats).
+- [x] Add timeline profiler and trace export for deep frame debugging.
+- [x] Add remote inspector service for live builds.
+- [x] Add editor extension for graph/state visualization and command palette actions.
+- [x] Add crash report and replay capture integration.
+
+Status: implemented in `@graphe/telemetry`, `@graphe/timeline-profiler`, `@graphe/remote-inspector`, `@graphe/editor-extension`, `@graphe/crash-capture`, and `@graphe/example-milestone8-demo`.
+Evidence: see `docs/MILESTONE8_RESULTS.md` for command runs and outputs.
 
 ## Milestone 9: Platform and Release Hardening
 
-- Add platform abstraction package for filesystem/input/window/network differences.
-- Add deterministic certification test packs and compliance checks.
-- Add release channels (nightly, beta, stable, LTS) and upgrade guides.
-- Add security review checklist and dependency audit automation.
-- Add long-term compatibility contract documentation.
+- [x] Add platform abstraction package for filesystem/input/window/network differences.
+- [x] Add deterministic certification test packs and compliance checks.
+- [x] Add release channels (nightly, beta, stable, LTS) and upgrade guides.
+- [x] Add security review checklist and dependency audit automation.
+- [x] Add long-term compatibility contract documentation.
 
-Detailed milestone rationale and execution sequencing are documented in `docs/NEXT_MILESTONES.md`.
+Status: implemented in `@graphe/platform-abstraction`, `@graphe/certification-pack`, `@graphe/release-manager`, `@graphe/security-audit`, and `@graphe/example-milestone9-demo`.
+Evidence: see `docs/MILESTONE9_RESULTS.md` for command runs and outputs.
+
+## PC FPS engine status
+
+- [x] Add FPS gameplay engine package with movement, look, hitscan combat, and respawn systems.
+- [x] Add desktop runtime package with compatibility checks and deterministic frame input pumping.
+- [x] Add graph map-node and map-link helpers for shooter level topology.
+- [x] Add PC FPS demo with in-memory and Neo4j-backed graph storage modes.
+
+Status: implemented in `@graphe/fps-engine`, `@graphe/pc-runtime`, and `@graphe/example-fps-pc-demo`.
+Evidence: see `docs/FPS_PC_ENGINE.md` and run `npm run dev:fps`.

@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: benchmarks\scale\src\gate.ts implements graphe source behavior for this module.
+ */
 import { runScaleScenario } from "./scenario";
 
 interface PerfThreshold {
@@ -22,6 +25,11 @@ const THRESHOLDS: PerfThreshold[] = [
   }
 ];
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   let failures = 0;
 
@@ -65,3 +73,4 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+

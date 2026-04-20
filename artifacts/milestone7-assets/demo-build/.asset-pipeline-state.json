@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "assets": {
+    "asset_audio_theme.wav": {
+      "sourceHash": "8aa2fa6a8ae0252356d3b26a2877109966db2607fd19ec8058bcbfd308a4bc07",
+      "dependencyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "buildKey": "6162cf3b407045eaecf69236e327f5bbb6d9f673894bff4b4216afc4b95ae962",
+      "outputHash": "f660e8386f2e4615b8f974dbd4ee7142d92180148a244acfcba12a899daefd89",
+      "outputRelativePath": "audio/asset_audio_theme.wav.opus",
+      "sizeBytes": 168,
+      "lastBuiltAt": "2026-04-20T17:05:30.785Z"
+    },
+    "asset_materials_player.material": {
+      "sourceHash": "6d94d43ec30f224b1e7ed907bc654f7b4cf14a1838e88c3d2c65f023638dd39b",
+      "dependencyHash": "9eb30bd0231499b619a73d65d0d2219f6a1a76429c21c2a4787001186fe566ee",
+      "buildKey": "402cc812646d4fde3cc6d364195eff1f588a9d9d7ac6364ab9b5660f35de2dd4",
+      "outputHash": "6d94d43ec30f224b1e7ed907bc654f7b4cf14a1838e88c3d2c65f023638dd39b",
+      "outputRelativePath": "material/asset_materials_player.material.material",
+      "sizeBytes": 71,
+      "lastBuiltAt": "2026-04-20T17:05:30.786Z"
+    },
+    "asset_meshes_player.gltf": {
+      "sourceHash": "9f1dfdd1909d11c324afd253bb8936a141be59425aa4888b2a343972cb470422",
+      "dependencyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "buildKey": "8d124148233293e0b4160130bbec4b7b1e72ee9d0b4ba34cfd9fe5db54814ec2",
+      "outputHash": "6d3013fc5700d75318bd0be83b7f7e23de2f9351acc495ab13c46239d5157b00",
+      "outputRelativePath": "mesh/asset_meshes_player.gltf.meshbin",
+      "sizeBytes": 167,
+      "lastBuiltAt": "2026-04-20T17:05:30.786Z"
+    },
+    "asset_textures_player.png": {
+      "sourceHash": "9756e9065a58d69cec3b0a692f906b14794253b5fd9c1bad4a806634980b2993",
+      "dependencyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "buildKey": "fb5accc92a390cd7f7b5ff2aeecb5b7490cdab1cc0ae3a6f5506bb72e847bea1",
+      "outputHash": "d609346c70aa5df57534a28d1bcb331368e3efa714627b9a2227d328b0d6cb1e",
+      "outputRelativePath": "texture/asset_textures_player.png.ktx2",
+      "sizeBytes": 170,
+      "lastBuiltAt": "2026-04-20T17:05:30.787Z"
+    }
+  },
+  "buildKeyIndex": {
+    "6162cf3b407045eaecf69236e327f5bbb6d9f673894bff4b4216afc4b95ae962": "f660e8386f2e4615b8f974dbd4ee7142d92180148a244acfcba12a899daefd89",
+    "402cc812646d4fde3cc6d364195eff1f588a9d9d7ac6364ab9b5660f35de2dd4": "6d94d43ec30f224b1e7ed907bc654f7b4cf14a1838e88c3d2c65f023638dd39b",
+    "8d124148233293e0b4160130bbec4b7b1e72ee9d0b4ba34cfd9fe5db54814ec2": "6d3013fc5700d75318bd0be83b7f7e23de2f9351acc495ab13c46239d5157b00",
+    "fb5accc92a390cd7f7b5ff2aeecb5b7490cdab1cc0ae3a6f5506bb72e847bea1": "d609346c70aa5df57534a28d1bcb331368e3efa714627b9a2227d328b0d6cb1e"
+  }
+}

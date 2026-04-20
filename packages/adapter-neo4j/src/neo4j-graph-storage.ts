@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\adapter-neo4j\src\neo4j-graph-storage.ts implements graphe source behavior for this module.
+ */
 import type { GraphEdge, GraphNode, GraphSnapshot } from "@graphe/core";
 import neo4j, { type Driver, type Session } from "neo4j-driver";
 import type {
@@ -13,6 +16,12 @@ interface WriteOperation {
   params: Record<string, unknown>;
 }
 
+/**
+ * Functionality: Executes the function `parseJsonRecord` for this module.
+ * Parameters:
+ * - jsonValue (unknown): input used by this function.
+ * Output: TData.
+ */
 function parseJsonRecord<TData>(jsonValue: unknown): TData {
   if (typeof jsonValue !== "string" || jsonValue.length === 0) {
     return {} as TData;
@@ -21,6 +30,12 @@ function parseJsonRecord<TData>(jsonValue: unknown): TData {
   return JSON.parse(jsonValue) as TData;
 }
 
+/**
+ * Functionality: Executes the function `normalizeLabels` for this module.
+ * Parameters:
+ * - value (unknown): input used by this function.
+ * Output: string[].
+ */
 function normalizeLabels(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return [];
@@ -29,6 +44,12 @@ function normalizeLabels(value: unknown): string[] {
   return value.filter((entry): entry is string => typeof entry === "string");
 }
 
+/**
+ * Functionality: Executes the function `neo4jIntToNumber` for this module.
+ * Parameters:
+ * - value (unknown): input used by this function.
+ * Output: number.
+ */
 function neo4jIntToNumber(value: unknown): number {
   if (neo4j.isInt(value)) {
     return value.toNumber();
@@ -46,7 +67,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
   private readonly pendingWrites: WriteOperation[] = [];
   private sequence: number;
 
-  constructor(options: Neo4jGraphStorageOptions) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - options (Neo4jGraphStorageOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(options: Neo4jGraphStorageOptions) {
     this.driver = neo4j.driver(options.uri, neo4j.auth.basic(options.username, options.password));
     this.database = options.database;
     this.batchSize = options.batchSize ?? 100;
@@ -55,7 +82,12 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     this.sequence = options.seed ?? 0;
   }
 
-  async initialize(): Promise<void> {
+    /**
+   * Functionality: Executes the method `initialize` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async initialize(): Promise<void> {
     await this.runWrite(
       "initialize_node_id_constraint",
       "CREATE CONSTRAINT graphe_node_id IF NOT EXISTS FOR (n:GrapheNode) REQUIRE n.id IS UNIQUE",
@@ -87,17 +119,34 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     );
   }
 
-  async shutdown(): Promise<void> {
+    /**
+   * Functionality: Executes the method `shutdown` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async shutdown(): Promise<void> {
     await this.flush();
     await this.driver.close();
   }
 
-  generateId(prefix = "id"): string {
+    /**
+   * Functionality: Executes the method `generateId` for this module.
+   * Parameters:
+   * - prefix (unknown): input used by this method.
+   * Output: string.
+   */
+generateId(prefix = "id"): string {
     this.sequence += 1;
     return `${prefix}_${this.sequence}`;
   }
 
-  async putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): Promise<void> {
+    /**
+   * Functionality: Executes the method `putNode` for this module.
+   * Parameters:
+   * - node (GraphNode<TData>): input used by this method.
+   * Output: no value (void).
+   */
+async putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): Promise<void> {
     this.enqueueWrite({
       operation: "put_node",
       query:
@@ -112,7 +161,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     await this.flushIfNeeded();
   }
 
-  async getNode<TData = Record<string, unknown>>(id: string): Promise<GraphNode<TData> | undefined> {
+    /**
+   * Functionality: Executes the method `getNode` for this module.
+   * Parameters:
+   * - id (string): input used by this method.
+   * Output: Promise<GraphNode<TData> | undefined>.
+   */
+async getNode<TData = Record<string, unknown>>(id: string): Promise<GraphNode<TData> | undefined> {
     const rows = await this.runRead("get_node", "MATCH (n:GrapheNode {id: $id}) RETURN n", { id });
     if (rows.length === 0) {
       return undefined;
@@ -128,7 +183,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     };
   }
 
-  async deleteNode(id: string): Promise<boolean> {
+    /**
+   * Functionality: Executes the method `deleteNode` for this module.
+   * Parameters:
+   * - id (string): input used by this method.
+   * Output: Promise<boolean>.
+   */
+async deleteNode(id: string): Promise<boolean> {
     const edgeDeleteResult = await this.runWrite(
       "delete_node_edges",
       "MATCH (e:GrapheEdge) WHERE e.from = $id OR e.to = $id DELETE e",
@@ -143,7 +204,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     return nodeDeleteResult.records.length > 0 || edgeDeleteResult.records.length > 0;
   }
 
-  async findNodesByLabel<TData = Record<string, unknown>>(label: string): Promise<GraphNode<TData>[]> {
+    /**
+   * Functionality: Executes the method `findNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: Promise<GraphNode<TData>[]>.
+   */
+async findNodesByLabel<TData = Record<string, unknown>>(label: string): Promise<GraphNode<TData>[]> {
     const rows = await this.runRead(
       "find_nodes_by_label",
       "MATCH (n:GrapheNode) WHERE $label IN n.labels RETURN n",
@@ -161,7 +228,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     });
   }
 
-  async putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): Promise<void> {
+    /**
+   * Functionality: Executes the method `putEdge` for this module.
+   * Parameters:
+   * - edge (GraphEdge<TData>): input used by this method.
+   * Output: no value (void).
+   */
+async putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): Promise<void> {
     this.enqueueWrite({
       operation: "put_edge",
       query:
@@ -178,7 +251,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     await this.flushIfNeeded();
   }
 
-  async getEdge<TData = Record<string, unknown>>(id: string): Promise<GraphEdge<TData> | undefined> {
+    /**
+   * Functionality: Executes the method `getEdge` for this module.
+   * Parameters:
+   * - id (string): input used by this method.
+   * Output: Promise<GraphEdge<TData> | undefined>.
+   */
+async getEdge<TData = Record<string, unknown>>(id: string): Promise<GraphEdge<TData> | undefined> {
     const rows = await this.runRead("get_edge", "MATCH (e:GrapheEdge {id: $id}) RETURN e", { id });
     if (rows.length === 0) {
       return undefined;
@@ -196,7 +275,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     };
   }
 
-  async deleteEdge(id: string): Promise<boolean> {
+    /**
+   * Functionality: Executes the method `deleteEdge` for this module.
+   * Parameters:
+   * - id (string): input used by this method.
+   * Output: Promise<boolean>.
+   */
+async deleteEdge(id: string): Promise<boolean> {
     const result = await this.runWrite(
       "delete_edge",
       "MATCH (e:GrapheEdge {id: $id}) WITH e LIMIT 1 DELETE e RETURN 1 AS deleted",
@@ -206,7 +291,14 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     return result.records.length > 0;
   }
 
-  async findOutgoing<TData = Record<string, unknown>>(from: string, type?: string): Promise<GraphEdge<TData>[]> {
+    /**
+   * Functionality: Executes the method `findOutgoing` for this module.
+   * Parameters:
+   * - from (string): input used by this method.
+   * - type (string): input used by this method.
+   * Output: Promise<GraphEdge<TData>[]>.
+   */
+async findOutgoing<TData = Record<string, unknown>>(from: string, type?: string): Promise<GraphEdge<TData>[]> {
     const rows = await this.runRead(
       "find_outgoing",
       "MATCH (e:GrapheEdge {from: $from}) WHERE ($type IS NULL OR e.type = $type) RETURN e",
@@ -226,7 +318,14 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     });
   }
 
-  async findIncoming<TData = Record<string, unknown>>(to: string, type?: string): Promise<GraphEdge<TData>[]> {
+    /**
+   * Functionality: Executes the method `findIncoming` for this module.
+   * Parameters:
+   * - to (string): input used by this method.
+   * - type (string): input used by this method.
+   * Output: Promise<GraphEdge<TData>[]>.
+   */
+async findIncoming<TData = Record<string, unknown>>(to: string, type?: string): Promise<GraphEdge<TData>[]> {
     const rows = await this.runRead(
       "find_incoming",
       "MATCH (e:GrapheEdge {to: $to}) WHERE ($type IS NULL OR e.type = $type) RETURN e",
@@ -246,7 +345,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     });
   }
 
-  async estimateNodesByLabel(label: string): Promise<number> {
+    /**
+   * Functionality: Executes the method `estimateNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: Promise<number>.
+   */
+async estimateNodesByLabel(label: string): Promise<number> {
     const rows = await this.runRead(
       "estimate_nodes_by_label",
       "MATCH (n:GrapheNode) WHERE $label IN n.labels RETURN count(n) AS count",
@@ -260,7 +365,12 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     return neo4jIntToNumber(rows[0].get("count"));
   }
 
-  async exportSnapshot(): Promise<GraphSnapshot> {
+    /**
+   * Functionality: Executes the method `exportSnapshot` for this module.
+   * Parameters: none.
+   * Output: Promise<GraphSnapshot>.
+   */
+async exportSnapshot(): Promise<GraphSnapshot> {
     await this.flush();
 
     const nodeRows = await this.runRead(
@@ -292,7 +402,13 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     };
   }
 
-  async importSnapshot(snapshot: GraphSnapshot): Promise<void> {
+    /**
+   * Functionality: Executes the method `importSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+async importSnapshot(snapshot: GraphSnapshot): Promise<void> {
     await this.flush();
 
     await this.runWrite("import_snapshot_clear_edges", "MATCH (e:GrapheEdge) DELETE e", {});
@@ -335,7 +451,12 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     this.sequence = snapshot.sequence;
   }
 
-  async flush(): Promise<void> {
+    /**
+   * Functionality: Executes the method `flush` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async flush(): Promise<void> {
     if (this.pendingWrites.length === 0) {
       return;
     }
@@ -346,21 +467,43 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     }
   }
 
-  private enqueueWrite(write: WriteOperation): void {
+    /**
+   * Functionality: Executes the method `enqueueWrite` for this module.
+   * Parameters:
+   * - write (WriteOperation): input used by this method.
+   * Output: no value (void).
+   */
+private enqueueWrite(write: WriteOperation): void {
     this.pendingWrites.push(write);
   }
 
-  private async flushIfNeeded(): Promise<void> {
+    /**
+   * Functionality: Executes the method `flushIfNeeded` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+private async flushIfNeeded(): Promise<void> {
     if (this.autoFlush || this.pendingWrites.length >= this.batchSize) {
       await this.flush();
     }
   }
 
-  private createSession(): Session {
+    /**
+   * Functionality: Executes the method `createSession` for this module.
+   * Parameters: none.
+   * Output: Session.
+   */
+private createSession(): Session {
     return this.driver.session({ database: this.database });
   }
 
-  private async executeWriteBatch(batch: WriteOperation[]): Promise<void> {
+    /**
+   * Functionality: Executes the method `executeWriteBatch` for this module.
+   * Parameters:
+   * - batch (WriteOperation[]): input used by this method.
+   * Output: no value (void).
+   */
+private async executeWriteBatch(batch: WriteOperation[]): Promise<void> {
     const session = this.createSession();
     try {
       await session.executeWrite(async (transaction) => {
@@ -373,7 +516,15 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     }
   }
 
-  private async runWrite(operation: string, query: string, params: Record<string, unknown>) {
+    /**
+   * Functionality: Executes the method `runWrite` for this module.
+   * Parameters:
+   * - operation (string): input used by this method.
+   * - query (string): input used by this method.
+   * - params (Record<string, unknown>): input used by this method.
+   * Output: the value inferred by implementation.
+   */
+private async runWrite(operation: string, query: string, params: Record<string, unknown>) {
     const session = this.createSession();
     const startedAt = Date.now();
 
@@ -386,7 +537,15 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     }
   }
 
-  private async runRead(operation: string, query: string, params: Record<string, unknown>) {
+    /**
+   * Functionality: Executes the method `runRead` for this module.
+   * Parameters:
+   * - operation (string): input used by this method.
+   * - query (string): input used by this method.
+   * - params (Record<string, unknown>): input used by this method.
+   * Output: the value inferred by implementation.
+   */
+private async runRead(operation: string, query: string, params: Record<string, unknown>) {
     const session = this.createSession();
     const startedAt = Date.now();
 
@@ -399,7 +558,16 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     }
   }
 
-  private async runTransactionQuery(
+    /**
+   * Functionality: Executes the method `runTransactionQuery` for this module.
+   * Parameters:
+   * - transaction ({ run: (query: string, parameters?: Record<string, unknown>) => Promise<{ records: unknown[] }> }): input used by this method.
+   * - operation (string): input used by this method.
+   * - query (string): input used by this method.
+   * - params (Record<string, unknown>): input used by this method.
+   * Output: no value (void).
+   */
+private async runTransactionQuery(
     transaction: { run: (query: string, parameters?: Record<string, unknown>) => Promise<{ records: unknown[] }> },
     operation: string,
     query: string,
@@ -410,7 +578,16 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     this.emitProfile(operation, query, startedAt, result.records.length);
   }
 
-  private emitProfile(operation: string, query: string, startedAtMs: number, rowCount: number): void {
+    /**
+   * Functionality: Executes the method `emitProfile` for this module.
+   * Parameters:
+   * - operation (string): input used by this method.
+   * - query (string): input used by this method.
+   * - startedAtMs (number): input used by this method.
+   * - rowCount (number): input used by this method.
+   * Output: no value (void).
+   */
+private emitProfile(operation: string, query: string, startedAtMs: number, rowCount: number): void {
     if (!this.onProfile) {
       return;
     }
@@ -424,3 +601,4 @@ export class Neo4jGraphStorage implements AsyncGraphStorage, AsyncGraphStorageSt
     });
   }
 }
+

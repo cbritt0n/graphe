@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\engine.ts implements graphe source behavior for this module.
+ */
 import type { EngineFrameContext, EnginePlugin, EngineSystem, SystemPhase } from "./contracts";
 import { DeterministicRandom } from "./deterministicRandom";
 import { FixedTickTimeline, type FixedTickSchedule } from "./timeline";
@@ -22,7 +25,14 @@ export class Engine {
   private readonly random: DeterministicRandom;
   private readonly seed: number | string;
 
-  constructor(public readonly world: World, options: EngineOptions = {}) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - world (World): input used by this constructor.
+   * - options (EngineOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(public readonly world: World, options: EngineOptions = {}) {
     this.timeline = new FixedTickTimeline({
       fixedDeltaTime: options.fixedDeltaTime,
       maxSubSteps: options.maxSubSteps,
@@ -33,23 +43,49 @@ export class Engine {
     this.random = new DeterministicRandom(this.seed);
   }
 
-  getSeed(): number | string {
+    /**
+   * Functionality: Executes the method `getSeed` for this module.
+   * Parameters: none.
+   * Output: number | string.
+   */
+getSeed(): number | string {
     return this.seed;
   }
 
-  getFrameIndex(): number {
+    /**
+   * Functionality: Executes the method `getFrameIndex` for this module.
+   * Parameters: none.
+   * Output: number.
+   */
+getFrameIndex(): number {
     return this.timeline.getState().frameIndex;
   }
 
-  getSimulatedTimeSeconds(): number {
+    /**
+   * Functionality: Executes the method `getSimulatedTimeSeconds` for this module.
+   * Parameters: none.
+   * Output: number.
+   */
+getSimulatedTimeSeconds(): number {
     return this.timeline.getState().simulatedTimeSeconds;
   }
 
-  getFixedDeltaTime(): number {
+    /**
+   * Functionality: Executes the method `getFixedDeltaTime` for this module.
+   * Parameters: none.
+   * Output: number.
+   */
+getFixedDeltaTime(): number {
     return this.timeline.fixedDeltaTime;
   }
 
-  registerSystem(system: EngineSystem): void {
+    /**
+   * Functionality: Executes the method `registerSystem` for this module.
+   * Parameters:
+   * - system (EngineSystem): input used by this method.
+   * Output: no value (void).
+   */
+registerSystem(system: EngineSystem): void {
     if (this.systems.some((existing) => existing.name === system.name)) {
       throw new Error(`System ${system.name} is already registered.`);
     }
@@ -57,11 +93,23 @@ export class Engine {
     this.systems.push(system);
   }
 
-  registerPlugin(plugin: EnginePlugin): void {
+    /**
+   * Functionality: Executes the method `registerPlugin` for this module.
+   * Parameters:
+   * - plugin (EnginePlugin): input used by this method.
+   * Output: no value (void).
+   */
+registerPlugin(plugin: EnginePlugin): void {
     plugin.register(this);
   }
 
-  async tick(dt: number): Promise<EngineFrameContext> {
+    /**
+   * Functionality: Executes the method `tick` for this module.
+   * Parameters:
+   * - dt (number): input used by this method.
+   * Output: Promise<EngineFrameContext>.
+   */
+async tick(dt: number): Promise<EngineFrameContext> {
     const context = this.createFrameContext();
 
     for (const phase of PHASE_ORDER) {
@@ -79,7 +127,13 @@ export class Engine {
     return context;
   }
 
-  async advance(elapsedTimeSeconds: number): Promise<AdvanceResult> {
+    /**
+   * Functionality: Executes the method `advance` for this module.
+   * Parameters:
+   * - elapsedTimeSeconds (number): input used by this method.
+   * Output: Promise<AdvanceResult>.
+   */
+async advance(elapsedTimeSeconds: number): Promise<AdvanceResult> {
     const schedule = this.timeline.schedule(elapsedTimeSeconds);
 
     for (let step = 0; step < schedule.steps; step += 1) {
@@ -92,7 +146,13 @@ export class Engine {
     };
   }
 
-  private orderSystems(systems: EngineSystem[]): EngineSystem[] {
+    /**
+   * Functionality: Executes the method `orderSystems` for this module.
+   * Parameters:
+   * - systems (EngineSystem[]): input used by this method.
+   * Output: EngineSystem[].
+   */
+private orderSystems(systems: EngineSystem[]): EngineSystem[] {
     const byName = new Map<string, EngineSystem>();
     for (const system of systems) {
       byName.set(system.name, system);
@@ -157,7 +217,12 @@ export class Engine {
     return ordered;
   }
 
-  private createFrameContext(): EngineFrameContext {
+    /**
+   * Functionality: Executes the method `createFrameContext` for this module.
+   * Parameters: none.
+   * Output: EngineFrameContext.
+   */
+private createFrameContext(): EngineFrameContext {
     const state = this.timeline.getState();
     return {
       frameIndex: state.frameIndex,
@@ -171,3 +236,4 @@ export class Engine {
     };
   }
 }
+

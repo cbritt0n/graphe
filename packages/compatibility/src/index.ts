@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\compatibility\src\index.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -33,6 +36,12 @@ export interface CompatibilityReport {
   issues: CompatibilityIssue[];
 }
 
+/**
+ * Functionality: Executes the function `parseSemVer` for this module.
+ * Parameters:
+ * - version (string): input used by this function.
+ * Output: SemVer.
+ */
 function parseSemVer(version: string): SemVer {
   const core = version.replace(/^v/, "").split("-")[0];
   const parts = core.split(".");
@@ -54,6 +63,13 @@ function parseSemVer(version: string): SemVer {
   return parsed;
 }
 
+/**
+ * Functionality: Executes the function `compareSemVer` for this module.
+ * Parameters:
+ * - left (SemVer): input used by this function.
+ * - right (SemVer): input used by this function.
+ * Output: number.
+ */
 function compareSemVer(left: SemVer, right: SemVer): number {
   if (left.major !== right.major) {
     return left.major - right.major;
@@ -66,6 +82,13 @@ function compareSemVer(left: SemVer, right: SemVer): number {
   return left.patch - right.patch;
 }
 
+/**
+ * Functionality: Executes the function `evaluateCompatibility` for this module.
+ * Parameters:
+ * - installedVersions (Record<string, string>): input used by this function.
+ * - policy (CompatibilityPolicy): input used by this function.
+ * Output: CompatibilityReport.
+ */
 export function evaluateCompatibility(
   installedVersions: Record<string, string>,
   policy: CompatibilityPolicy
@@ -116,6 +139,12 @@ export function evaluateCompatibility(
   };
 }
 
+/**
+ * Functionality: Executes the function `collectWorkspacePackageJsonPaths` for this module.
+ * Parameters:
+ * - workspaceRoot (string): input used by this function.
+ * Output: string[].
+ */
 function collectWorkspacePackageJsonPaths(workspaceRoot: string): string[] {
   const results: string[] = [];
 
@@ -146,6 +175,12 @@ function collectWorkspacePackageJsonPaths(workspaceRoot: string): string[] {
   return results;
 }
 
+/**
+ * Functionality: Executes the function `loadWorkspacePackageVersions` for this module.
+ * Parameters:
+ * - workspaceRoot (string): input used by this function.
+ * Output: Record<string, string>.
+ */
 export function loadWorkspacePackageVersions(workspaceRoot: string): Record<string, string> {
   const packageVersions: Record<string, string> = {};
 
@@ -162,11 +197,24 @@ export function loadWorkspacePackageVersions(workspaceRoot: string): Record<stri
   return packageVersions;
 }
 
+/**
+ * Functionality: Executes the function `loadCompatibilityPolicy` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * Output: CompatibilityPolicy.
+ */
 export function loadCompatibilityPolicy(filePath: string): CompatibilityPolicy {
   const raw = fs.readFileSync(filePath, "utf8");
   return JSON.parse(raw) as CompatibilityPolicy;
 }
 
+/**
+ * Functionality: Executes the function `assertCompatibility` for this module.
+ * Parameters:
+ * - installedVersions (Record<string, string>): input used by this function.
+ * - policy (CompatibilityPolicy): input used by this function.
+ * Output: CompatibilityReport.
+ */
 export function assertCompatibility(
   installedVersions: Record<string, string>,
   policy: CompatibilityPolicy
@@ -179,3 +227,4 @@ export function assertCompatibility(
 
   return report;
 }
+

@@ -4,7 +4,10 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -b tsconfig.json"
+    "build": "tsc -b tsconfig.json",
+    "cli": "tsx src/cli.ts",
+    "check": "tsx src/cli.ts check",
+    "build:assets": "tsx src/cli.ts build"
   },
   "dependencies": {
     "@graphe/core": "0.1.0"

@@ -1,0 +1,15 @@
+{
+  "name": "@graphe/example-milestone9-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/certification-pack": "0.1.0",
+    "@graphe/platform-abstraction": "0.1.0",
+    "@graphe/release-manager": "0.1.0",
+    "@graphe/security-audit": "0.1.0"
+  }
+}

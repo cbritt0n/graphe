@@ -1,0 +1,12 @@
+{
+  "name": "@graphe/example-milestone7-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/asset-pipeline": "0.1.0"
+  }
+}

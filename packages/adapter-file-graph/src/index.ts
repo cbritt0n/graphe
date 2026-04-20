@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\adapter-file-graph\src\index.ts implements graphe source behavior for this module.
+ */
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import type {
   EdgeId,
@@ -27,7 +30,13 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
   private readonly prettyPrint: boolean;
   private readonly filePath: string;
 
-  constructor(options: PersistentFileGraphStorageOptions) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - options (PersistentFileGraphStorageOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(options: PersistentFileGraphStorageOptions) {
     this.filePath = options.filePath;
     this.flushMode = options.flushMode ?? "eager";
     this.prettyPrint = options.prettyPrint ?? false;
@@ -40,20 +49,44 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
     }
   }
 
-  generateId(prefix?: string): string {
+    /**
+   * Functionality: Executes the method `generateId` for this module.
+   * Parameters:
+   * - prefix (string): input used by this method.
+   * Output: string.
+   */
+generateId(prefix?: string): string {
     return this.inMemory.generateId(prefix);
   }
 
-  putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
+    /**
+   * Functionality: Executes the method `putNode` for this module.
+   * Parameters:
+   * - node (GraphNode<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
     this.inMemory.putNode(node);
     this.flushIfNeeded();
   }
 
-  getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: GraphNode<TData> | undefined.
+   */
+getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
     return this.inMemory.getNode<TData>(id);
   }
 
-  deleteNode(id: NodeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: boolean.
+   */
+deleteNode(id: NodeId): boolean {
     const removed = this.inMemory.deleteNode(id);
     if (removed) {
       this.flushIfNeeded();
@@ -62,20 +95,44 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
     return removed;
   }
 
-  findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
+    /**
+   * Functionality: Executes the method `findNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: GraphNode<TData>[].
+   */
+findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
     return this.inMemory.findNodesByLabel<TData>(label);
   }
 
-  putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
+    /**
+   * Functionality: Executes the method `putEdge` for this module.
+   * Parameters:
+   * - edge (GraphEdge<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
     this.inMemory.putEdge(edge);
     this.flushIfNeeded();
   }
 
-  getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: GraphEdge<TData> | undefined.
+   */
+getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
     return this.inMemory.getEdge<TData>(id);
   }
 
-  deleteEdge(id: EdgeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: boolean.
+   */
+deleteEdge(id: EdgeId): boolean {
     const removed = this.inMemory.deleteEdge(id);
     if (removed) {
       this.flushIfNeeded();
@@ -84,28 +141,64 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
     return removed;
   }
 
-  findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findOutgoing` for this module.
+   * Parameters:
+   * - from (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
     return this.inMemory.findOutgoing<TData>(from, type);
   }
 
-  findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findIncoming` for this module.
+   * Parameters:
+   * - to (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
     return this.inMemory.findIncoming<TData>(to, type);
   }
 
-  estimateNodesByLabel(label: string): number | undefined {
+    /**
+   * Functionality: Executes the method `estimateNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: number | undefined.
+   */
+estimateNodesByLabel(label: string): number | undefined {
     return this.inMemory.estimateNodesByLabel(label);
   }
 
-  exportSnapshot(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `exportSnapshot` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+exportSnapshot(): GraphSnapshot {
     return this.inMemory.exportSnapshot();
   }
 
-  importSnapshot(snapshot: GraphSnapshot): void {
+    /**
+   * Functionality: Executes the method `importSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+importSnapshot(snapshot: GraphSnapshot): void {
     this.inMemory.importSnapshot(snapshot);
     this.flushIfNeeded();
   }
 
-  reload(): void {
+    /**
+   * Functionality: Executes the method `reload` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+reload(): void {
     if (!fs.existsSync(this.filePath)) {
       this.inMemory.clear();
       return;
@@ -121,7 +214,12 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
     this.inMemory.loadSnapshot(parsed);
   }
 
-  flush(): void {
+    /**
+   * Functionality: Executes the method `flush` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+flush(): void {
     const directory = path.dirname(this.filePath);
     fs.mkdirSync(directory, { recursive: true });
 
@@ -131,9 +229,15 @@ export class PersistentFileGraphStorage implements GraphStorage, GraphStorageSta
     fs.renameSync(tempPath, this.filePath);
   }
 
-  private flushIfNeeded(): void {
+    /**
+   * Functionality: Executes the method `flushIfNeeded` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+private flushIfNeeded(): void {
     if (this.flushMode === "eager") {
       this.flush();
     }
   }
 }
+

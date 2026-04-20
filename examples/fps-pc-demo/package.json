@@ -1,0 +1,16 @@
+{
+  "name": "@graphe/example-fps-pc-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/adapter-memory-graph": "0.1.0",
+    "@graphe/adapter-neo4j": "0.1.0",
+    "@graphe/fps-engine": "0.1.0",
+    "@graphe/pc-runtime": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

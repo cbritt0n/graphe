@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "crash_1776705105747_st1odj",
+  "capturedAt": "2026-04-20T17:11:45.748Z",
+  "name": "Error",
+  "message": "synthetic_milestone8_error",
+  "stack": "Error: synthetic_milestone8_error\n    at main (C:\\Users\\britt\\Documents\\graphe\\examples\\milestone8-demo\\src\\main.ts:97:49)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "metadata": {
+    "demo": "milestone8"
+  },
+  "extra": {
+    "phase": "demo",
+    "frameIndex": 4
+  },
+  "replayPath": "C:\\Users\\britt\\Documents\\graphe\\artifacts\\milestone8-crash\\crash_1776705105747_st1odj.replay.json",
+  "snapshotPath": "C:\\Users\\britt\\Documents\\graphe\\artifacts\\milestone8-crash\\crash_1776705105747_st1odj.snapshot.json"
+}

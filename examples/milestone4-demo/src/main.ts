@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: examples\milestone4-demo\src\main.ts implements graphe source behavior for this module.
+ */
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import { AssetCatalog } from "@graphe/asset-pipeline";
 import { AuthoritativeServer, ClientPredictor, type SimulationReducer } from "@graphe/networking";
@@ -10,6 +13,11 @@ type Sprite = { texture: string };
 type InputCommand = { dx: number; dy: number };
 type NetworkState = { x: number; y: number };
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   const graph = new InMemoryGraphStorage();
   const world = new World(graph);
@@ -25,7 +33,12 @@ async function main(): Promise<void> {
   const backend = new ConsoleRenderBackend();
   engine.registerSystem(createRenderingSystem({ backend }));
 
-  const reducer: SimulationReducer<NetworkState, InputCommand> = (state, input) => ({
+  const   /**
+   * Functionality: Executes the function `reducer` for this module.
+   * Parameters: none.
+   * Output: SimulationReducer<NetworkState, InputCommand>.
+   */
+reducer: SimulationReducer<NetworkState, InputCommand> = (state, input) => ({
     x: state.x + input.dx,
     y: state.y + input.dy
   });
@@ -95,3 +108,4 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+

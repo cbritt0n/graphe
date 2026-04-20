@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\contracts.ts implements graphe source behavior for this module.
+ */
 import type { Engine } from "./engine";
 import type { DeterministicRandomStream } from "./deterministicRandom";
 import type { World } from "./world";
@@ -27,3 +30,4 @@ export interface EnginePlugin {
   name: string;
   register(engine: Engine): void;
 }
+

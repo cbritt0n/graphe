@@ -1,9 +1,20 @@
+﻿/**
+ * Module overview: packages\adapter-neo4j\src\integration-test.ts implements graphe source behavior for this module.
+ */
 import { strict as assert } from "node:assert";
 import { setTimeout as delay } from "node:timers/promises";
 import type { GraphSnapshot } from "@graphe/core";
 import { Neo4jGraphStorage } from "./neo4j-graph-storage";
 import { SyncAsyncGraphBridge } from "./sync-async-bridge";
 
+/**
+ * Functionality: Executes the function `waitForInitialize` for this module.
+ * Parameters:
+ * - storage (Neo4jGraphStorage): input used by this function.
+ * - attempts (unknown): input used by this function.
+ * - delayMs (unknown): input used by this function.
+ * Output: no value (void).
+ */
 async function waitForInitialize(
   storage: Neo4jGraphStorage,
   attempts = 20,
@@ -24,6 +35,12 @@ async function waitForInitialize(
   throw new Error(`Neo4j failed to initialize after ${attempts} attempts: ${String(lastError)}`);
 }
 
+/**
+ * Functionality: Executes the function `createEmptySnapshot` for this module.
+ * Parameters:
+ * - sequence (unknown): input used by this function.
+ * Output: GraphSnapshot.
+ */
 function createEmptySnapshot(sequence = 0): GraphSnapshot {
   return {
     sequence,
@@ -32,6 +49,11 @@ function createEmptySnapshot(sequence = 0): GraphSnapshot {
   };
 }
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   const uri = process.env.NEO4J_URI ?? "bolt://127.0.0.1:7687";
   const username = process.env.NEO4J_USER ?? "neo4j";
@@ -137,3 +159,4 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+

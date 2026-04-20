@@ -40,6 +40,39 @@ jobs:
       - name: Test harness smoke
         run: npm run harness:smoke
 
+      - name: Milestone 6 demo
+        run: npm run dev:milestone6
+
+      - name: Asset validation check
+        run: npm run assets:check
+
+      - name: Asset build pipeline
+        run: npm run assets:build
+
+      - name: Milestone 7 demo
+        run: npm run dev:milestone7
+
+      - name: Milestone 8 demo
+        run: npm run dev:milestone8
+
+      - name: Platform abstraction report
+        run: npm run platform:report
+
+      - name: Certification check
+        run: npm run cert:check
+
+      - name: Release plan generation
+        run: npm run release:plan
+
+      - name: Security audit automation
+        run: npm run security:audit
+
+      - name: Milestone 9 demo
+        run: npm run dev:milestone9
+
+      - name: FPS PC demo
+        run: npm run dev:fps
+
       - name: Determinism validation
         run: npm run determinism:10k
 

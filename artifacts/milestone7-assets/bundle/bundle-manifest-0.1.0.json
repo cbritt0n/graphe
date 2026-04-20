@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "0.1.0",
+  "generatedAt": "2026-04-20T17:05:24.128Z",
+  "profile": "default",
+  "sourceManifestHash": "e4b2314fd1146aebc39f8291bcf35e02adaaee54febe611b18a74ee3536e2f11",
+  "assets": [
+    {
+      "assetId": "asset_audio_theme.wav",
+      "kind": "audio",
+      "outputPath": "assets/audio/asset_audio_theme.wav.opus",
+      "outputHash": "f660e8386f2e4615b8f974dbd4ee7142d92180148a244acfcba12a899daefd89",
+      "sizeBytes": 168
+    },
+    {
+      "assetId": "asset_materials_player.material",
+      "kind": "material",
+      "outputPath": "assets/material/asset_materials_player.material.material",
+      "outputHash": "6d94d43ec30f224b1e7ed907bc654f7b4cf14a1838e88c3d2c65f023638dd39b",
+      "sizeBytes": 71
+    },
+    {
+      "assetId": "asset_meshes_player.gltf",
+      "kind": "mesh",
+      "outputPath": "assets/mesh/asset_meshes_player.gltf.meshbin",
+      "outputHash": "6d3013fc5700d75318bd0be83b7f7e23de2f9351acc495ab13c46239d5157b00",
+      "sizeBytes": 167
+    },
+    {
+      "assetId": "asset_textures_player.png",
+      "kind": "texture",
+      "outputPath": "assets/texture/asset_textures_player.png.ktx2",
+      "outputHash": "d609346c70aa5df57534a28d1bcb331368e3efa714627b9a2227d328b0d6cb1e",
+      "sizeBytes": 170
+    }
+  ],
+  "dependencies": [
+    {
+      "fromAssetId": "asset_materials_player.material",
+      "toAssetId": "asset_meshes_player.gltf",
+      "reason": "uses_mesh"
+    },
+    {
+      "fromAssetId": "asset_materials_player.material",
+      "toAssetId": "asset_textures_player.png",
+      "reason": "uses_texture"
+    }
+  ]
+}

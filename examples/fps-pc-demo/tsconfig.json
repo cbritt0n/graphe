@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../../packages/adapter-memory-graph" },
+    { "path": "../../packages/adapter-neo4j" },
+    { "path": "../../packages/fps-engine" },
+    { "path": "../../packages/pc-runtime" },
+    { "path": "../../packages/runtime" }
+  ],
+  "include": ["src/**/*"]
+}

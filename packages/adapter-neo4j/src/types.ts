@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\adapter-neo4j\src\types.ts implements graphe source behavior for this module.
+ */
 import type { GraphEdge, GraphNode, GraphSnapshot } from "@graphe/core";
 
 export interface AsyncGraphStorage {
@@ -42,3 +45,4 @@ export interface Neo4jGraphStorageOptions {
   seed?: number;
   onProfile?: (event: Neo4jProfileEvent) => void;
 }
+

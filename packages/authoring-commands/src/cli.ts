@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\authoring-commands\src\cli.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
@@ -13,6 +16,12 @@ import { World } from "@graphe/runtime";
 
 type Command = "scene:new" | "scene:patch" | "scene:inspect";
 
+/**
+ * Functionality: Executes the function `readFlag` for this module.
+ * Parameters:
+ * - flag (string): input used by this function.
+ * Output: string | undefined.
+ */
 function readFlag(flag: string): string | undefined {
   const index = process.argv.indexOf(flag);
   if (index === -1 || index + 1 >= process.argv.length) {
@@ -22,6 +31,12 @@ function readFlag(flag: string): string | undefined {
   return process.argv[index + 1];
 }
 
+/**
+ * Functionality: Executes the function `requireFlag` for this module.
+ * Parameters:
+ * - flag (string): input used by this function.
+ * Output: string.
+ */
 function requireFlag(flag: string): string {
   const value = readFlag(flag);
   if (!value) {
@@ -31,12 +46,22 @@ function requireFlag(flag: string): string {
   return value;
 }
 
+/**
+ * Functionality: Executes the function `buildBridge` for this module.
+ * Parameters: none.
+ * Output: EditorBridge.
+ */
 function buildBridge(): EditorBridge {
   const graph = new InMemoryGraphStorage();
   const world = new World(graph);
   return new EditorBridge(world);
 }
 
+/**
+ * Functionality: Executes the function `createNewScene` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function createNewScene(): void {
   const outPath = requireFlag("--out");
   const sceneName = readFlag("--name") ?? "new_scene";
@@ -51,6 +76,11 @@ function createNewScene(): void {
   console.log(`scene created: ${path.resolve(outPath)}`);
 }
 
+/**
+ * Functionality: Executes the function `patchScene` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function patchScene(): void {
   const scenePath = requireFlag("--scene");
   const patchPath = requireFlag("--patch");
@@ -68,6 +98,11 @@ function patchScene(): void {
   console.log(`scene patched: ${path.resolve(outPath)}`);
 }
 
+/**
+ * Functionality: Executes the function `inspectScene` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function inspectScene(): void {
   const scenePath = requireFlag("--scene");
   const outPath = requireFlag("--out");
@@ -84,6 +119,11 @@ function inspectScene(): void {
   console.log(`scene inspector written: ${path.resolve(outPath)}`);
 }
 
+/**
+ * Functionality: Executes the function `printUsage` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function printUsage(): void {
   console.log("graphe authoring commands");
   console.log("  scene:new --out <scene.json> [--name <scene_name>]");
@@ -91,6 +131,11 @@ function printUsage(): void {
   console.log("  scene:inspect --scene <scene.json> --out <inspector.html> [--title <title>]");
 }
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function main(): void {
   const command = process.argv[2] as Command | undefined;
 
@@ -115,3 +160,4 @@ try {
   console.error(error);
   process.exitCode = 1;
 }
+

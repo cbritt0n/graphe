@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "channels": [
+    {
+      "channel": "nightly",
+      "branch": "main",
+      "artifactTag": "nightly"
+    },
+    {
+      "channel": "beta",
+      "branch": "release/beta",
+      "artifactTag": "beta"
+    },
+    {
+      "channel": "stable",
+      "branch": "release/stable",
+      "artifactTag": "stable"
+    },
+    {
+      "channel": "lts",
+      "branch": "release/lts",
+      "artifactTag": "lts"
+    }
+  ]
+}

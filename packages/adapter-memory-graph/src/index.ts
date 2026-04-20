@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\adapter-memory-graph\src\index.ts implements graphe source behavior for this module.
+ */
 import type {
   EdgeId,
   GraphEdge,
@@ -17,18 +20,36 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
   private readonly incomingIndex = new Map<NodeId, Set<EdgeId>>();
   private sequence = 0;
 
-  constructor(initialSnapshot?: GraphSnapshot) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - initialSnapshot (GraphSnapshot): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(initialSnapshot?: GraphSnapshot) {
     if (initialSnapshot) {
       this.loadSnapshot(initialSnapshot);
     }
   }
 
-  generateId(prefix = "id"): string {
+    /**
+   * Functionality: Executes the method `generateId` for this module.
+   * Parameters:
+   * - prefix (unknown): input used by this method.
+   * Output: string.
+   */
+generateId(prefix = "id"): string {
     this.sequence += 1;
     return `${prefix}_${this.sequence}`;
   }
 
-  putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
+    /**
+   * Functionality: Executes the method `putNode` for this module.
+   * Parameters:
+   * - node (GraphNode<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
     const previous = this.nodes.get(node.id);
     if (previous) {
       this.removeNodeFromLabelIndex(previous.id, previous.labels);
@@ -39,7 +60,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     this.addNodeToLabelIndex(cloned.id, cloned.labels);
   }
 
-  getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: GraphNode<TData> | undefined.
+   */
+getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
     const node = this.nodes.get(id);
     if (!node) {
       return undefined;
@@ -48,7 +75,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return this.cloneNode(node) as GraphNode<TData>;
   }
 
-  deleteNode(id: NodeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: boolean.
+   */
+deleteNode(id: NodeId): boolean {
     const existingNode = this.nodes.get(id);
     if (!existingNode) {
       return false;
@@ -76,7 +109,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return true;
   }
 
-  findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
+    /**
+   * Functionality: Executes the method `findNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: GraphNode<TData>[].
+   */
+findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
     const ids = this.labelIndex.get(label);
     if (!ids || ids.size === 0) {
       return [];
@@ -93,7 +132,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return matches;
   }
 
-  putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
+    /**
+   * Functionality: Executes the method `putEdge` for this module.
+   * Parameters:
+   * - edge (GraphEdge<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
     if (!this.nodes.has(edge.from)) {
       throw new Error(`Cannot create edge ${edge.id}: source node ${edge.from} does not exist.`);
     }
@@ -112,7 +157,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     this.addEdgeToIndex(cloned);
   }
 
-  getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: GraphEdge<TData> | undefined.
+   */
+getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
     const edge = this.edges.get(id);
     if (!edge) {
       return undefined;
@@ -121,7 +172,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return this.cloneEdge(edge) as GraphEdge<TData>;
   }
 
-  deleteEdge(id: EdgeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: boolean.
+   */
+deleteEdge(id: EdgeId): boolean {
     const edge = this.edges.get(id);
     if (!edge) {
       return false;
@@ -131,7 +188,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return this.edges.delete(id);
   }
 
-  findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findOutgoing` for this module.
+   * Parameters:
+   * - from (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
     const edgeIds = this.outgoingIndex.get(from);
     if (!edgeIds || edgeIds.size === 0) {
       return [];
@@ -140,7 +204,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return this.collectEdges(edgeIds, type);
   }
 
-  findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findIncoming` for this module.
+   * Parameters:
+   * - to (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
     const edgeIds = this.incomingIndex.get(to);
     if (!edgeIds || edgeIds.size === 0) {
       return [];
@@ -149,11 +220,22 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return this.collectEdges(edgeIds, type);
   }
 
-  estimateNodesByLabel(label: string): number | undefined {
+    /**
+   * Functionality: Executes the method `estimateNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: number | undefined.
+   */
+estimateNodesByLabel(label: string): number | undefined {
     return this.labelIndex.get(label)?.size ?? 0;
   }
 
-  toSnapshot(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `toSnapshot` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+toSnapshot(): GraphSnapshot {
     return {
       sequence: this.sequence,
       nodes: Array.from(this.nodes.values()).map((node) => this.cloneNode(node)),
@@ -161,11 +243,22 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     };
   }
 
-  exportSnapshot(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `exportSnapshot` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+exportSnapshot(): GraphSnapshot {
     return this.toSnapshot();
   }
 
-  loadSnapshot(snapshot: GraphSnapshot): void {
+    /**
+   * Functionality: Executes the method `loadSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+loadSnapshot(snapshot: GraphSnapshot): void {
     this.clear();
     this.sequence = snapshot.sequence;
 
@@ -178,11 +271,22 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  importSnapshot(snapshot: GraphSnapshot): void {
+    /**
+   * Functionality: Executes the method `importSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+importSnapshot(snapshot: GraphSnapshot): void {
     this.loadSnapshot(snapshot);
   }
 
-  clear(): void {
+    /**
+   * Functionality: Executes the method `clear` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+clear(): void {
     this.nodes.clear();
     this.edges.clear();
     this.labelIndex.clear();
@@ -191,7 +295,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     this.sequence = 0;
   }
 
-  private collectEdges<TData = Record<string, unknown>>(edgeIds: Set<EdgeId>, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `collectEdges` for this module.
+   * Parameters:
+   * - edgeIds (Set<EdgeId>): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+private collectEdges<TData = Record<string, unknown>>(edgeIds: Set<EdgeId>, type?: string): GraphEdge<TData>[] {
     const matches: GraphEdge<Record<string, unknown>>[] = [];
 
     for (const edgeId of edgeIds) {
@@ -204,7 +315,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     return matches as GraphEdge<TData>[];
   }
 
-  private addNodeToLabelIndex(id: NodeId, labels: string[]): void {
+    /**
+   * Functionality: Executes the method `addNodeToLabelIndex` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * - labels (string[]): input used by this method.
+   * Output: no value (void).
+   */
+private addNodeToLabelIndex(id: NodeId, labels: string[]): void {
     for (const label of labels) {
       const ids = this.labelIndex.get(label);
       if (ids) {
@@ -215,7 +333,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private removeNodeFromLabelIndex(id: NodeId, labels: string[]): void {
+    /**
+   * Functionality: Executes the method `removeNodeFromLabelIndex` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * - labels (string[]): input used by this method.
+   * Output: no value (void).
+   */
+private removeNodeFromLabelIndex(id: NodeId, labels: string[]): void {
     for (const label of labels) {
       const ids = this.labelIndex.get(label);
       if (!ids) {
@@ -229,17 +354,37 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private addEdgeToIndex(edge: GraphEdge<Record<string, unknown>>): void {
+    /**
+   * Functionality: Executes the method `addEdgeToIndex` for this module.
+   * Parameters:
+   * - edge (GraphEdge<Record<string, unknown>>): input used by this method.
+   * Output: no value (void).
+   */
+private addEdgeToIndex(edge: GraphEdge<Record<string, unknown>>): void {
     this.addEdgeIdToMap(this.outgoingIndex, edge.from, edge.id);
     this.addEdgeIdToMap(this.incomingIndex, edge.to, edge.id);
   }
 
-  private removeEdgeFromIndex(edge: GraphEdge<Record<string, unknown>>): void {
+    /**
+   * Functionality: Executes the method `removeEdgeFromIndex` for this module.
+   * Parameters:
+   * - edge (GraphEdge<Record<string, unknown>>): input used by this method.
+   * Output: no value (void).
+   */
+private removeEdgeFromIndex(edge: GraphEdge<Record<string, unknown>>): void {
     this.removeEdgeIdFromMap(this.outgoingIndex, edge.from, edge.id);
     this.removeEdgeIdFromMap(this.incomingIndex, edge.to, edge.id);
   }
 
-  private addEdgeIdToMap(index: Map<NodeId, Set<EdgeId>>, nodeId: NodeId, edgeId: EdgeId): void {
+    /**
+   * Functionality: Executes the method `addEdgeIdToMap` for this module.
+   * Parameters:
+   * - index (Map<NodeId, Set<EdgeId>>): input used by this method.
+   * - nodeId (NodeId): input used by this method.
+   * - edgeId (EdgeId): input used by this method.
+   * Output: no value (void).
+   */
+private addEdgeIdToMap(index: Map<NodeId, Set<EdgeId>>, nodeId: NodeId, edgeId: EdgeId): void {
     const ids = index.get(nodeId);
     if (ids) {
       ids.add(edgeId);
@@ -248,7 +393,15 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private removeEdgeIdFromMap(index: Map<NodeId, Set<EdgeId>>, nodeId: NodeId, edgeId: EdgeId): void {
+    /**
+   * Functionality: Executes the method `removeEdgeIdFromMap` for this module.
+   * Parameters:
+   * - index (Map<NodeId, Set<EdgeId>>): input used by this method.
+   * - nodeId (NodeId): input used by this method.
+   * - edgeId (EdgeId): input used by this method.
+   * Output: no value (void).
+   */
+private removeEdgeIdFromMap(index: Map<NodeId, Set<EdgeId>>, nodeId: NodeId, edgeId: EdgeId): void {
     const ids = index.get(nodeId);
     if (!ids) {
       return;
@@ -260,7 +413,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private cloneNode<TData = Record<string, unknown>>(node: GraphNode<TData>): GraphNode<TData> {
+    /**
+   * Functionality: Executes the method `cloneNode` for this module.
+   * Parameters:
+   * - node (GraphNode<TData>): input used by this method.
+   * Output: GraphNode<TData>.
+   */
+private cloneNode<TData = Record<string, unknown>>(node: GraphNode<TData>): GraphNode<TData> {
     return {
       id: node.id,
       labels: [...node.labels],
@@ -268,7 +427,13 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     };
   }
 
-  private cloneEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): GraphEdge<TData> {
+    /**
+   * Functionality: Executes the method `cloneEdge` for this module.
+   * Parameters:
+   * - edge (GraphEdge<TData>): input used by this method.
+   * Output: GraphEdge<TData>.
+   */
+private cloneEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): GraphEdge<TData> {
     return {
       id: edge.id,
       from: edge.from,
@@ -278,7 +443,14 @@ export class InMemoryGraphStorage implements GraphStorage, GraphStorageStats, Gr
     };
   }
 
-  private cloneRecord<TData>(value: TData): TData {
+    /**
+   * Functionality: Executes the method `cloneRecord` for this module.
+   * Parameters:
+   * - value (TData): input used by this method.
+   * Output: TData.
+   */
+private cloneRecord<TData>(value: TData): TData {
     return JSON.parse(JSON.stringify(value)) as TData;
   }
 }
+

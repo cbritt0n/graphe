@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\plugin-sample-plugin\src\index.ts implements graphe source behavior for this module.
+ */
 import { definePlugin } from "@graphe/plugin-sdk";
 
 export const plugin = definePlugin({
@@ -10,9 +13,15 @@ export const plugin = definePlugin({
     {
       name: "sample-plugin_system",
       phase: "simulation",
-      run() {
+            /**
+       * Functionality: Executes the method `run` for this module.
+       * Parameters: none.
+       * Output: the value inferred by implementation.
+       */
+run() {
         // add system logic
       }
     }
   ]
 });
+

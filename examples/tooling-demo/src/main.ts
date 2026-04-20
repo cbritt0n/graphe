@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: examples\tooling-demo\src\main.ts implements graphe source behavior for this module.
+ */
 import * as path from "node:path";
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import { EditorBridge, saveSceneToFile, type SceneDocument } from "@graphe/editor-bridge";
@@ -8,6 +11,11 @@ import { ComponentSchemaRegistry } from "@graphe/schema-tools";
 
 type PositionV2 = { x: number; y: number; z: number };
 
+/**
+ * Functionality: Executes the function `runDemo` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function runDemo(): Promise<void> {
   const graph = new InMemoryGraphStorage();
   const world = new World(graph);
@@ -18,7 +26,13 @@ async function runDemo(): Promise<void> {
 
   const schemas = new ComponentSchemaRegistry();
   schemas.registerVersion("position", 1, {
-    validator(payload) {
+        /**
+     * Functionality: Executes the method `validator` for this module.
+     * Parameters:
+     * - payload (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+validator(payload) {
       if (typeof payload.x !== "number" || typeof payload.y !== "number") {
         throw new Error("position v1 payload must include numeric x and y.");
       }
@@ -26,7 +40,13 @@ async function runDemo(): Promise<void> {
   });
 
   schemas.registerVersion("position", 2, {
-    validator(payload) {
+        /**
+     * Functionality: Executes the method `validator` for this module.
+     * Parameters:
+     * - payload (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+validator(payload) {
       if (typeof payload.x !== "number" || typeof payload.y !== "number" || typeof payload.z !== "number") {
         throw new Error("position v2 payload must include numeric x, y, and z.");
       }
@@ -92,7 +112,15 @@ async function runDemo(): Promise<void> {
       {
         name: "movement_system",
         phase: "simulation",
-        run(simWorld, dt, context) {
+                /**
+         * Functionality: Executes the method `run` for this module.
+         * Parameters:
+         * - simWorld (unknown): input used by this method.
+         * - dt (unknown): input used by this method.
+         * - context (unknown): input used by this method.
+         * Output: the value inferred by implementation.
+         */
+run(simWorld, dt, context) {
           const matches = simWorld.queryEntities(["position", "velocity"]);
           const randomJitter = context.random.stream("tooling_demo_jitter");
 
@@ -140,3 +168,4 @@ runDemo().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+

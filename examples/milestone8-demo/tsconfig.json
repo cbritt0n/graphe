@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../../packages/adapter-memory-graph" },
+    { "path": "../../packages/crash-capture" },
+    { "path": "../../packages/editor-extension" },
+    { "path": "../../packages/remote-inspector" },
+    { "path": "../../packages/runtime" },
+    { "path": "../../packages/telemetry" },
+    { "path": "../../packages/timeline-profiler" }
+  ],
+  "include": ["src/**/*"]
+}

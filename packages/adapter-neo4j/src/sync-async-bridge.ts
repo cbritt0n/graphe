@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\adapter-neo4j\src\sync-async-bridge.ts implements graphe source behavior for this module.
+ */
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import type {
   EdgeId,
@@ -25,6 +28,12 @@ export interface SyncAsyncGraphBridgeOptions {
   initialSnapshot?: GraphSnapshot;
 }
 
+/**
+ * Functionality: Executes the function `cloneNode` for this module.
+ * Parameters:
+ * - node (GraphNode<TData>): input used by this function.
+ * Output: GraphNode<TData>.
+ */
 function cloneNode<TData = Record<string, unknown>>(node: GraphNode<TData>): GraphNode<TData> {
   return {
     id: node.id,
@@ -33,6 +42,12 @@ function cloneNode<TData = Record<string, unknown>>(node: GraphNode<TData>): Gra
   };
 }
 
+/**
+ * Functionality: Executes the function `cloneEdge` for this module.
+ * Parameters:
+ * - edge (GraphEdge<TData>): input used by this function.
+ * Output: GraphEdge<TData>.
+ */
 function cloneEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): GraphEdge<TData> {
   return {
     id: edge.id,
@@ -43,6 +58,12 @@ function cloneEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): Gra
   };
 }
 
+/**
+ * Functionality: Executes the function `asError` for this module.
+ * Parameters:
+ * - value (unknown): input used by this function.
+ * Output: Error.
+ */
 function asError(value: unknown): Error {
   if (value instanceof Error) {
     return value;
@@ -51,6 +72,12 @@ function asError(value: unknown): Error {
   return new Error(String(value));
 }
 
+/**
+ * Functionality: Executes the function `isAsyncGraphSnapshotStore` for this module.
+ * Parameters:
+ * - storage (AsyncGraphStorage): input used by this function.
+ * Output: storage is AsyncGraphStorage & AsyncGraphSnapshotStore.
+ */
 function isAsyncGraphSnapshotStore(storage: AsyncGraphStorage): storage is AsyncGraphStorage & AsyncGraphSnapshotStore {
   const candidate = storage as Partial<AsyncGraphSnapshotStore>;
   return typeof candidate.exportSnapshot === "function" && typeof candidate.importSnapshot === "function";
@@ -66,7 +93,14 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
   private inflightFlush: Promise<void> | undefined;
   private lastAsyncError: Error | undefined;
 
-  constructor(
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - backend (AsyncGraphStorage): input used by this constructor.
+   * - options (SyncAsyncGraphBridgeOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(
     private readonly backend: AsyncGraphStorage,
     options: SyncAsyncGraphBridgeOptions = {}
   ) {
@@ -76,12 +110,24 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     this.failOnAsyncError = options.failOnAsyncError ?? true;
   }
 
-  generateId(prefix?: string): string {
+    /**
+   * Functionality: Executes the method `generateId` for this module.
+   * Parameters:
+   * - prefix (string): input used by this method.
+   * Output: string.
+   */
+generateId(prefix?: string): string {
     this.ensureHealthy();
     return this.mirror.generateId(prefix);
   }
 
-  putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
+    /**
+   * Functionality: Executes the method `putNode` for this module.
+   * Parameters:
+   * - node (GraphNode<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putNode<TData = Record<string, unknown>>(node: GraphNode<TData>): void {
     this.ensureHealthy();
 
     const cloned = cloneNode(node as GraphNode<Record<string, unknown>>);
@@ -89,12 +135,24 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     this.enqueue({ type: "putNode", node: cloned });
   }
 
-  getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: GraphNode<TData> | undefined.
+   */
+getNode<TData = Record<string, unknown>>(id: NodeId): GraphNode<TData> | undefined {
     this.ensureHealthy();
     return this.mirror.getNode<TData>(id);
   }
 
-  deleteNode(id: NodeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteNode` for this module.
+   * Parameters:
+   * - id (NodeId): input used by this method.
+   * Output: boolean.
+   */
+deleteNode(id: NodeId): boolean {
     this.ensureHealthy();
 
     const removed = this.mirror.deleteNode(id);
@@ -105,12 +163,24 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     return removed;
   }
 
-  findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
+    /**
+   * Functionality: Executes the method `findNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: GraphNode<TData>[].
+   */
+findNodesByLabel<TData = Record<string, unknown>>(label: string): GraphNode<TData>[] {
     this.ensureHealthy();
     return this.mirror.findNodesByLabel<TData>(label);
   }
 
-  putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
+    /**
+   * Functionality: Executes the method `putEdge` for this module.
+   * Parameters:
+   * - edge (GraphEdge<TData>): input used by this method.
+   * Output: no value (void).
+   */
+putEdge<TData = Record<string, unknown>>(edge: GraphEdge<TData>): void {
     this.ensureHealthy();
 
     const cloned = cloneEdge(edge as GraphEdge<Record<string, unknown>>);
@@ -118,12 +188,24 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     this.enqueue({ type: "putEdge", edge: cloned });
   }
 
-  getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
+    /**
+   * Functionality: Executes the method `getEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: GraphEdge<TData> | undefined.
+   */
+getEdge<TData = Record<string, unknown>>(id: EdgeId): GraphEdge<TData> | undefined {
     this.ensureHealthy();
     return this.mirror.getEdge<TData>(id);
   }
 
-  deleteEdge(id: EdgeId): boolean {
+    /**
+   * Functionality: Executes the method `deleteEdge` for this module.
+   * Parameters:
+   * - id (EdgeId): input used by this method.
+   * Output: boolean.
+   */
+deleteEdge(id: EdgeId): boolean {
     this.ensureHealthy();
 
     const removed = this.mirror.deleteEdge(id);
@@ -134,34 +216,70 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     return removed;
   }
 
-  findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findOutgoing` for this module.
+   * Parameters:
+   * - from (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[] {
     this.ensureHealthy();
     return this.mirror.findOutgoing<TData>(from, type);
   }
 
-  findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
+    /**
+   * Functionality: Executes the method `findIncoming` for this module.
+   * Parameters:
+   * - to (NodeId): input used by this method.
+   * - type (string): input used by this method.
+   * Output: GraphEdge<TData>[].
+   */
+findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[] {
     this.ensureHealthy();
     return this.mirror.findIncoming<TData>(to, type);
   }
 
-  estimateNodesByLabel(label: string): number | undefined {
+    /**
+   * Functionality: Executes the method `estimateNodesByLabel` for this module.
+   * Parameters:
+   * - label (string): input used by this method.
+   * Output: number | undefined.
+   */
+estimateNodesByLabel(label: string): number | undefined {
     this.ensureHealthy();
     return this.mirror.estimateNodesByLabel(label);
   }
 
-  exportSnapshot(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `exportSnapshot` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+exportSnapshot(): GraphSnapshot {
     this.ensureHealthy();
     return this.mirror.exportSnapshot();
   }
 
-  importSnapshot(snapshot: GraphSnapshot): void {
+    /**
+   * Functionality: Executes the method `importSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: no value (void).
+   */
+importSnapshot(snapshot: GraphSnapshot): void {
     this.ensureHealthy();
 
     this.mirror.importSnapshot(snapshot);
     this.enqueue({ type: "importSnapshot", snapshot: this.mirror.exportSnapshot() });
   }
 
-  async hydrateFromBackend(): Promise<void> {
+    /**
+   * Functionality: Executes the method `hydrateFromBackend` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async hydrateFromBackend(): Promise<void> {
     this.ensureHealthy();
 
     if (!isAsyncGraphSnapshotStore(this.backend)) {
@@ -173,7 +291,12 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     this.pending.length = 0;
   }
 
-  async flush(): Promise<void> {
+    /**
+   * Functionality: Executes the method `flush` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async flush(): Promise<void> {
     this.ensureHealthy();
 
     if (this.inflightFlush) {
@@ -200,17 +323,33 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     return this.inflightFlush;
   }
 
-  async awaitIdle(): Promise<void> {
+    /**
+   * Functionality: Executes the method `awaitIdle` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+async awaitIdle(): Promise<void> {
     if (this.inflightFlush) {
       await this.inflightFlush;
     }
   }
 
-  getPendingOperationCount(): number {
+    /**
+   * Functionality: Executes the method `getPendingOperationCount` for this module.
+   * Parameters: none.
+   * Output: number.
+   */
+getPendingOperationCount(): number {
     return this.pending.length;
   }
 
-  private enqueue(operation: BridgeOperation): void {
+    /**
+   * Functionality: Executes the method `enqueue` for this module.
+   * Parameters:
+   * - operation (BridgeOperation): input used by this method.
+   * Output: no value (void).
+   */
+private enqueue(operation: BridgeOperation): void {
     this.pending.push(operation);
 
     if (this.pending.length > this.maxPendingOperations) {
@@ -224,7 +363,13 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private async applyBatch(batch: BridgeOperation[]): Promise<void> {
+    /**
+   * Functionality: Executes the method `applyBatch` for this module.
+   * Parameters:
+   * - batch (BridgeOperation[]): input used by this method.
+   * Output: no value (void).
+   */
+private async applyBatch(batch: BridgeOperation[]): Promise<void> {
     for (const operation of batch) {
       switch (operation.type) {
         case "putNode":
@@ -252,9 +397,15 @@ export class SyncAsyncGraphBridge implements GraphStorage, GraphStorageStats, Gr
     }
   }
 
-  private ensureHealthy(): void {
+    /**
+   * Functionality: Executes the method `ensureHealthy` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+private ensureHealthy(): void {
     if (this.failOnAsyncError && this.lastAsyncError) {
       throw new Error(`Bridge is unhealthy due to async backend error: ${this.lastAsyncError.message}`);
     }
   }
 }
+

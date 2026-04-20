@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\replay.ts implements graphe source behavior for this module.
+ */
 import type { GraphSnapshot } from "@graphe/core";
 import type { EngineFrameContext } from "./contracts";
 import { diffSnapshots, hashSnapshot } from "./snapshot-tools";
@@ -28,7 +31,16 @@ export class ReplayRecorder {
   private readonly frames: ReplayFrameRecord[] = [];
   private lastSnapshot?: GraphSnapshot;
 
-  captureFrame(
+    /**
+   * Functionality: Executes the method `captureFrame` for this module.
+   * Parameters:
+   * - world (World): input used by this method.
+   * - context (EngineFrameContext): input used by this method.
+   * - dt (number): input used by this method.
+   * - inputHash (string): input used by this method.
+   * Output: ReplayFrameRecord.
+   */
+captureFrame(
     world: World,
     context: EngineFrameContext,
     dt: number,
@@ -49,7 +61,13 @@ export class ReplayRecorder {
     return record;
   }
 
-  exportTape(options: {
+    /**
+   * Functionality: Executes the method `exportTape` for this module.
+   * Parameters:
+   * - options ({ engineSeed: number | string; fixedDeltaTime: number; metadata?: Record<string, unknown>; }): input used by this method.
+   * Output: ReplayTape.
+   */
+exportTape(options: {
     engineSeed: number | string;
     fixedDeltaTime: number;
     metadata?: Record<string, unknown>;
@@ -62,12 +80,23 @@ export class ReplayRecorder {
     };
   }
 
-  clear(): void {
+    /**
+   * Functionality: Executes the method `clear` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+clear(): void {
     this.frames.length = 0;
     this.lastSnapshot = undefined;
   }
 
-  getLastSnapshotDiff(world: World): ReturnType<typeof diffSnapshots> | undefined {
+    /**
+   * Functionality: Executes the method `getLastSnapshotDiff` for this module.
+   * Parameters:
+   * - world (World): input used by this method.
+   * Output: ReturnType<typeof diffSnapshots> | undefined.
+   */
+getLastSnapshotDiff(world: World): ReturnType<typeof diffSnapshots> | undefined {
     if (!this.lastSnapshot) {
       return undefined;
     }
@@ -77,6 +106,13 @@ export class ReplayRecorder {
   }
 }
 
+/**
+ * Functionality: Executes the function `validateReplayDeterminism` for this module.
+ * Parameters:
+ * - expected (ReplayTape): input used by this function.
+ * - actual (ReplayTape): input used by this function.
+ * Output: DeterminismValidationResult.
+ */
 export function validateReplayDeterminism(expected: ReplayTape, actual: ReplayTape): DeterminismValidationResult {
   if (expected.frames.length !== actual.frames.length) {
     return {
@@ -123,3 +159,4 @@ export function validateReplayDeterminism(expected: ReplayTape, actual: ReplayTa
     comparedFrames: expected.frames.length
   };
 }
+

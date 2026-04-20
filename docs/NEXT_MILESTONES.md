@@ -1,16 +1,18 @@
-# Next Milestones (Production Readiness)
+# Production Readiness Record
 
-These milestones are designed to move graphe from advanced prototype to production-ready for indie and AA teams.
+This document records completed production-readiness milestones for graphe.
 
 ## Milestone 5: Developer Experience and Shipping Baseline
 
 Focus: Make teams productive quickly and reduce integration risk.
 
-- Add project scaffolding CLI for new games, plugins, and content packs.
-- Add package API stability tiers (experimental, stable, LTS).
-- Add automated migration runner for schema and scene upgrades.
-- Add standard project templates for 2D, 3D, and multiplayer games.
-- Add test harness package (unit, simulation, and snapshot test helpers).
+- [x] Add project scaffolding CLI for new games, plugins, and content packs.
+- [x] Add package API stability tiers (experimental, stable, LTS).
+- [x] Add automated migration runner for schema and scene upgrades.
+- [x] Add standard project templates for 2D, 3D, and multiplayer games.
+- [x] Add test harness package (unit, simulation, and snapshot test helpers).
+
+Status: Completed. See `docs/MILESTONE5_RESULTS.md` for implementation evidence and validation outputs.
 
 Production outcomes:
 
@@ -22,11 +24,13 @@ Production outcomes:
 
 Focus: Make networking robust enough for shipping gameplay.
 
-- Add rollback netcode package integrating deterministic replay checks.
-- Add lag compensation helpers and state interpolation/extrapolation layers.
-- Add client authority guardrails and anti-cheat verification hooks.
-- Add network profiling tools (packet budget, RTT, jitter, frame drift).
-- Add server session orchestration and recovery APIs.
+- [x] Add rollback netcode package integrating deterministic replay checks.
+- [x] Add lag compensation helpers and state interpolation/extrapolation layers.
+- [x] Add client authority guardrails and anti-cheat verification hooks.
+- [x] Add network profiling tools (packet budget, RTT, jitter, frame drift).
+- [x] Add server session orchestration and recovery APIs.
+
+Status: Completed. See `docs/MILESTONE6_RESULTS.md` for implementation evidence and validation outputs.
 
 Production outcomes:
 
@@ -38,11 +42,13 @@ Production outcomes:
 
 Focus: Make asset/content workflows reliable for growing projects.
 
-- Add deterministic asset build cache with content-addressed outputs.
-- Add importers/transcoders for common pipelines (textures, meshes, audio).
-- Add dependency-aware incremental builds and hot-reload channels.
-- Add asset validation rules and CI checks.
-- Add packageable content bundles with versioned manifests.
+- [x] Add deterministic asset build cache with content-addressed outputs.
+- [x] Add importers/transcoders for common pipelines (textures, meshes, audio).
+- [x] Add dependency-aware incremental builds and hot-reload channels.
+- [x] Add asset validation rules and CI checks.
+- [x] Add packageable content bundles with versioned manifests.
+
+Status: Completed. See `docs/MILESTONE7_RESULTS.md` for implementation evidence and validation outputs.
 
 Production outcomes:
 
@@ -54,11 +60,13 @@ Production outcomes:
 
 Focus: Give teams studio-grade debugging and tooling.
 
-- Add runtime telemetry package (frame timings, memory, ECS query stats).
-- Add timeline profiler and trace export for deep frame debugging.
-- Add remote inspector service for live builds.
-- Add editor extension for graph/state visualization and command palette actions.
-- Add crash report and replay capture integration.
+- [x] Add runtime telemetry package (frame timings, memory, ECS query stats).
+- [x] Add timeline profiler and trace export for deep frame debugging.
+- [x] Add remote inspector service for live builds.
+- [x] Add editor extension for graph/state visualization and command palette actions.
+- [x] Add crash report and replay capture integration.
+
+Status: Completed. See `docs/MILESTONE8_RESULTS.md` for implementation evidence and validation outputs.
 
 Production outcomes:
 
@@ -68,36 +76,18 @@ Production outcomes:
 
 ## Milestone 9: Platform and Release Hardening
 
-Focus: Prepare for multi-platform production and long-term support.
+Focus: Finalize multi-platform production hardening artifacts for release.
 
-- Add platform abstraction package for filesystem/input/window/network differences.
-- Add deterministic certification test packs and compliance checks.
-- Add release channels (nightly, beta, stable, LTS) and upgrade guides.
-- Add security review checklist and dependency audit automation.
-- Add long-term compatibility contract documentation.
+- [x] Add platform abstraction package for filesystem/input/window/network differences.
+- [x] Add deterministic certification test packs and compliance checks.
+- [x] Add release channels (nightly, beta, stable, LTS) and upgrade guides.
+- [x] Add security review checklist and dependency audit automation.
+- [x] Add long-term compatibility contract documentation.
+
+Status: Completed. See `docs/MILESTONE9_RESULTS.md` for implementation evidence and validation outputs.
 
 Production outcomes:
 
-- Smoother platform certification and deployment.
-- Predictable release strategy for external teams.
-- Higher confidence for commercial adoption.
-
-## Indie-first execution order
-
-If resourcing is tight, prioritize:
-
-1. Milestone 5
-2. Milestone 7
-3. Milestone 8
-4. Milestone 6
-5. Milestone 9
-
-## AA-focused execution order
-
-For larger teams with multiplayer ambitions, prioritize:
-
-1. Milestone 6
-2. Milestone 8
-3. Milestone 7
-4. Milestone 9
-5. Milestone 5
+- Platform compatibility surfaces are centralized and testable.
+- Release policy artifacts and upgrade documentation are generated from source.
+- Security checklist and dependency audit automation are available in CI and local scripts.

@@ -1,0 +1,29 @@
+{
+  "engineSeed": 8080,
+  "fixedDeltaTime": 0.03333333333333333,
+  "metadata": {
+    "source": "milestone8-demo"
+  },
+  "frames": [
+    {
+      "frameIndex": 0,
+      "dt": 0.03333333333333333,
+      "stateHash": "41e8f118"
+    },
+    {
+      "frameIndex": 1,
+      "dt": 0.03333333333333333,
+      "stateHash": "58073d36"
+    },
+    {
+      "frameIndex": 2,
+      "dt": 0.03333333333333333,
+      "stateHash": "e9103f13"
+    },
+    {
+      "frameIndex": 3,
+      "dt": 0.03333333333333333,
+      "stateHash": "80c15a53"
+    }
+  ]
+}

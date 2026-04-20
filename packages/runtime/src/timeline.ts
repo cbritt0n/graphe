@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\runtime\src\timeline.ts implements graphe source behavior for this module.
+ */
 export interface FixedTickTimelineOptions {
   fixedDeltaTime?: number;
   maxSubSteps?: number;
@@ -24,7 +27,13 @@ export class FixedTickTimeline {
   private frameIndex = 0;
   private simulatedTimeSeconds = 0;
 
-  constructor(options: FixedTickTimelineOptions = {}) {
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - options (FixedTickTimelineOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(options: FixedTickTimelineOptions = {}) {
     const fixedDeltaTime = options.fixedDeltaTime ?? 1 / 60;
     if (!Number.isFinite(fixedDeltaTime) || fixedDeltaTime <= 0) {
       throw new Error("fixedDeltaTime must be a finite value greater than zero.");
@@ -35,14 +44,25 @@ export class FixedTickTimeline {
     this.maxAccumulatedTimeSeconds = options.maxAccumulatedTimeSeconds ?? this.fixedDeltaTime * this.maxSubSteps;
   }
 
-  getState(): TimelineState {
+    /**
+   * Functionality: Executes the method `getState` for this module.
+   * Parameters: none.
+   * Output: TimelineState.
+   */
+getState(): TimelineState {
     return {
       frameIndex: this.frameIndex,
       simulatedTimeSeconds: this.simulatedTimeSeconds
     };
   }
 
-  schedule(elapsedTimeSeconds: number): FixedTickSchedule {
+    /**
+   * Functionality: Executes the method `schedule` for this module.
+   * Parameters:
+   * - elapsedTimeSeconds (number): input used by this method.
+   * Output: FixedTickSchedule.
+   */
+schedule(elapsedTimeSeconds: number): FixedTickSchedule {
     const safeElapsed = Number.isFinite(elapsedTimeSeconds) ? Math.max(0, elapsedTimeSeconds) : 0;
     this.accumulatedTimeSeconds += safeElapsed;
 
@@ -63,14 +83,26 @@ export class FixedTickTimeline {
     };
   }
 
-  commitStep(stepDeltaTimeSeconds: number): void {
+    /**
+   * Functionality: Executes the method `commitStep` for this module.
+   * Parameters:
+   * - stepDeltaTimeSeconds (number): input used by this method.
+   * Output: no value (void).
+   */
+commitStep(stepDeltaTimeSeconds: number): void {
     this.frameIndex += 1;
     this.simulatedTimeSeconds += stepDeltaTimeSeconds;
   }
 
-  reset(): void {
+    /**
+   * Functionality: Executes the method `reset` for this module.
+   * Parameters: none.
+   * Output: no value (void).
+   */
+reset(): void {
     this.accumulatedTimeSeconds = 0;
     this.frameIndex = 0;
     this.simulatedTimeSeconds = 0;
   }
 }
+

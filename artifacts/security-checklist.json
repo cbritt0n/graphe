@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generatedAt": "2026-04-20T17:19:28.042Z",
+  "items": [
+    {
+      "id": "deps-reviewed",
+      "prompt": "Review third-party dependency set and remove unused packages.",
+      "required": true
+    },
+    {
+      "id": "secrets-scan",
+      "prompt": "Confirm no hardcoded credentials in repository files.",
+      "required": true
+    },
+    {
+      "id": "license-scan",
+      "prompt": "Confirm dependency licenses are acceptable for release.",
+      "required": true
+    },
+    {
+      "id": "threat-review",
+      "prompt": "Review trust boundaries for network and storage surfaces.",
+      "required": true
+    }
+  ]
+}

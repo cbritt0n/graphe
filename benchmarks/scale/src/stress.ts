@@ -1,5 +1,15 @@
+﻿/**
+ * Module overview: benchmarks\scale\src\stress.ts implements graphe source behavior for this module.
+ */
 import { runScaleScenario } from "./scenario";
 
+/**
+ * Functionality: Executes the function `readNumberFlag` for this module.
+ * Parameters:
+ * - flag (string): input used by this function.
+ * - fallback (number): input used by this function.
+ * Output: number.
+ */
 function readNumberFlag(flag: string, fallback: number): number {
   const index = process.argv.indexOf(flag);
   if (index === -1 || index + 1 >= process.argv.length) {
@@ -10,6 +20,11 @@ function readNumberFlag(flag: string, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   const entities = readNumberFlag("--entities", 10000);
   const ticks = readNumberFlag("--ticks", 3);
@@ -35,3 +50,4 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+

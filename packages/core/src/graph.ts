@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\core\src\graph.ts implements graphe source behavior for this module.
+ */
 export type NodeId = string;
 export type EdgeId = string;
 
@@ -44,3 +47,4 @@ export interface GraphStorage {
   findOutgoing<TData = Record<string, unknown>>(from: NodeId, type?: string): GraphEdge<TData>[];
   findIncoming<TData = Record<string, unknown>>(to: NodeId, type?: string): GraphEdge<TData>[];
 }
+

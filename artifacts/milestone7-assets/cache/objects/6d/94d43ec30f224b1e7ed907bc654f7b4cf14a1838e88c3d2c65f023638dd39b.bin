@@ -1,0 +1,3 @@
+material player
+texture textures/player.png
+mesh meshes/player.gltf

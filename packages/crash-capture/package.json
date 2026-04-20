@@ -1,0 +1,13 @@
+{
+  "name": "@graphe/crash-capture",
+  "version": "0.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/core": "0.1.0",
+    "@graphe/runtime": "0.1.0"
+  }
+}

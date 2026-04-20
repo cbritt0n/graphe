@@ -1,0 +1,13 @@
+{
+  "name": "@graphe/example-milestone6-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@graphe/networking": "0.1.0",
+    "@graphe/rollback-netcode": "0.1.0"
+  }
+}

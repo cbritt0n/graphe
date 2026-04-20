@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../fps-engine" },
+    { "path": "../platform-abstraction" },
+    { "path": "../runtime" }
+  ],
+  "include": ["src/**/*"]
+}

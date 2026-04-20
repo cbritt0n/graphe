@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\editor-bridge\src\index.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { GraphSnapshot } from "@graphe/core";
@@ -36,14 +39,34 @@ export interface ScenePatch {
   operations: ScenePatchOperation[];
 }
 
+/**
+ * Functionality: Executes the function `cloneScene` for this module.
+ * Parameters:
+ * - scene (SceneDocument): input used by this function.
+ * Output: SceneDocument.
+ */
 function cloneScene(scene: SceneDocument): SceneDocument {
   return JSON.parse(JSON.stringify(scene)) as SceneDocument;
 }
 
+/**
+ * Functionality: Executes the function `cloneSnapshot` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: GraphSnapshot.
+ */
 function cloneSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
   return JSON.parse(JSON.stringify(snapshot)) as GraphSnapshot;
 }
 
+/**
+ * Functionality: Executes the function `toSceneDocument` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * - sceneName (string): input used by this function.
+ * - metadata (Record<string, unknown>): input used by this function.
+ * Output: SceneDocument.
+ */
 function toSceneDocument(snapshot: GraphSnapshot, sceneName: string, metadata?: Record<string, unknown>): SceneDocument {
   const componentById = new Map(
     snapshot.nodes
@@ -94,6 +117,12 @@ function toSceneDocument(snapshot: GraphSnapshot, sceneName: string, metadata?: 
   };
 }
 
+/**
+ * Functionality: Executes the function `toSnapshot` for this module.
+ * Parameters:
+ * - scene (SceneDocument): input used by this function.
+ * Output: GraphSnapshot.
+ */
 function toSnapshot(scene: SceneDocument): GraphSnapshot {
   const nodes: GraphSnapshot["nodes"] = [];
   const edges: GraphSnapshot["edges"] = [];
@@ -144,17 +173,37 @@ export interface EditorBridgeOptions {
 }
 
 export class EditorBridge {
-  constructor(
+    /**
+   * Functionality: Executes the constructor `constructor` for this module.
+   * Parameters:
+   * - world (World): input used by this constructor.
+   * - options (EditorBridgeOptions): input used by this constructor.
+   * Output: a configured instance of the enclosing class.
+   */
+constructor(
     private readonly world: World,
     private readonly options: EditorBridgeOptions = {}
   ) {}
 
-  exportScene(sceneName = "scene", metadata?: Record<string, unknown>): SceneDocument {
+    /**
+   * Functionality: Executes the method `exportScene` for this module.
+   * Parameters:
+   * - sceneName (unknown): input used by this method.
+   * - metadata (Record<string, unknown>): input used by this method.
+   * Output: SceneDocument.
+   */
+exportScene(sceneName = "scene", metadata?: Record<string, unknown>): SceneDocument {
     const snapshot = this.world.exportSnapshot();
     return toSceneDocument(snapshot, sceneName, metadata);
   }
 
-  importScene(scene: SceneDocument): void {
+    /**
+   * Functionality: Executes the method `importScene` for this module.
+   * Parameters:
+   * - scene (SceneDocument): input used by this method.
+   * Output: no value (void).
+   */
+importScene(scene: SceneDocument): void {
     const snapshot = toSnapshot(scene);
     const migratedSnapshot = this.options.schemaRegistry
       ? this.options.schemaRegistry.migrateSnapshot(snapshot)
@@ -163,7 +212,13 @@ export class EditorBridge {
     this.world.importSnapshot(migratedSnapshot);
   }
 
-  applyPatch(patch: ScenePatch): void {
+    /**
+   * Functionality: Executes the method `applyPatch` for this module.
+   * Parameters:
+   * - patch (ScenePatch): input used by this method.
+   * Output: no value (void).
+   */
+applyPatch(patch: ScenePatch): void {
     const current = this.exportScene("patched_scene");
     const working = cloneScene(current);
 
@@ -189,17 +244,36 @@ export class EditorBridge {
     this.importScene(working);
   }
 
-  exportSnapshotForEditor(): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `exportSnapshotForEditor` for this module.
+   * Parameters: none.
+   * Output: GraphSnapshot.
+   */
+exportSnapshotForEditor(): GraphSnapshot {
     return cloneSnapshot(this.world.exportSnapshot());
   }
 }
 
+/**
+ * Functionality: Executes the function `saveSceneToFile` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * - scene (SceneDocument): input used by this function.
+ * Output: no value (void).
+ */
 export function saveSceneToFile(filePath: string, scene: SceneDocument): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, JSON.stringify(scene, null, 2), "utf8");
 }
 
+/**
+ * Functionality: Executes the function `loadSceneFromFile` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * Output: SceneDocument.
+ */
 export function loadSceneFromFile(filePath: string): SceneDocument {
   const raw = fs.readFileSync(filePath, "utf8");
   return JSON.parse(raw) as SceneDocument;
 }
+

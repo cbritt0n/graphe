@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\schema-tools\src\index.ts implements graphe source behavior for this module.
+ */
 import type { GraphSnapshot } from "@graphe/core";
 
 export interface VersionedPayloadEnvelope<TPayload extends Record<string, unknown>> {
@@ -28,10 +31,23 @@ interface ComponentSchemaEntry {
   migrations: Map<string, SchemaMigration>;
 }
 
+/**
+ * Functionality: Executes the function `migrationKey` for this module.
+ * Parameters:
+ * - fromVersion (number): input used by this function.
+ * - toVersion (number): input used by this function.
+ * Output: string.
+ */
 function migrationKey(fromVersion: number, toVersion: number): string {
   return `${fromVersion}->${toVersion}`;
 }
 
+/**
+ * Functionality: Executes the function `cloneSnapshot` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: GraphSnapshot.
+ */
 function cloneSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
   return {
     sequence: snapshot.sequence,
@@ -53,12 +69,29 @@ function cloneSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
 export class ComponentSchemaRegistry {
   private readonly components = new Map<string, ComponentSchemaEntry>();
 
-  registerVersion(componentType: string, version: number, config: SchemaVersionConfig = {}): void {
+    /**
+   * Functionality: Executes the method `registerVersion` for this module.
+   * Parameters:
+   * - componentType (string): input used by this method.
+   * - version (number): input used by this method.
+   * - config (SchemaVersionConfig): input used by this method.
+   * Output: no value (void).
+   */
+registerVersion(componentType: string, version: number, config: SchemaVersionConfig = {}): void {
     const entry = this.getOrCreateEntry(componentType);
     entry.versions.set(version, config);
   }
 
-  registerMigration(
+    /**
+   * Functionality: Executes the method `registerMigration` for this module.
+   * Parameters:
+   * - componentType (string): input used by this method.
+   * - fromVersion (number): input used by this method.
+   * - toVersion (number): input used by this method.
+   * - migrate (SchemaMigration): input used by this method.
+   * Output: no value (void).
+   */
+registerMigration(
     componentType: string,
     fromVersion: number,
     toVersion: number,
@@ -68,7 +101,13 @@ export class ComponentSchemaRegistry {
     entry.migrations.set(migrationKey(fromVersion, toVersion), migrate);
   }
 
-  latestVersion(componentType: string): number {
+    /**
+   * Functionality: Executes the method `latestVersion` for this module.
+   * Parameters:
+   * - componentType (string): input used by this method.
+   * Output: number.
+   */
+latestVersion(componentType: string): number {
     const entry = this.components.get(componentType);
     if (!entry || entry.versions.size === 0) {
       throw new Error(`No schema versions registered for component ${componentType}.`);
@@ -77,7 +116,14 @@ export class ComponentSchemaRegistry {
     return Math.max(...entry.versions.keys());
   }
 
-  migrateEnvelope<TPayload extends Record<string, unknown>>(
+    /**
+   * Functionality: Executes the method `migrateEnvelope` for this module.
+   * Parameters:
+   * - envelope (VersionedPayloadEnvelope<TPayload>): input used by this method.
+   * - targetVersion (number): input used by this method.
+   * Output: VersionedPayloadEnvelope<Record<string, unknown>>.
+   */
+migrateEnvelope<TPayload extends Record<string, unknown>>(
     envelope: VersionedPayloadEnvelope<TPayload>,
     targetVersion?: number
   ): VersionedPayloadEnvelope<Record<string, unknown>> {
@@ -131,7 +177,13 @@ export class ComponentSchemaRegistry {
     };
   }
 
-  migrateSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
+    /**
+   * Functionality: Executes the method `migrateSnapshot` for this module.
+   * Parameters:
+   * - snapshot (GraphSnapshot): input used by this method.
+   * Output: GraphSnapshot.
+   */
+migrateSnapshot(snapshot: GraphSnapshot): GraphSnapshot {
     const migrated = cloneSnapshot(snapshot);
 
     for (const node of migrated.nodes) {
@@ -164,7 +216,15 @@ export class ComponentSchemaRegistry {
     return migrated;
   }
 
-  private validate(componentType: string, version: number, payload: Record<string, unknown>): void {
+    /**
+   * Functionality: Executes the method `validate` for this module.
+   * Parameters:
+   * - componentType (string): input used by this method.
+   * - version (number): input used by this method.
+   * - payload (Record<string, unknown>): input used by this method.
+   * Output: no value (void).
+   */
+private validate(componentType: string, version: number, payload: Record<string, unknown>): void {
     const entry = this.components.get(componentType);
     const validator = entry?.versions.get(version)?.validator;
     if (validator) {
@@ -172,7 +232,13 @@ export class ComponentSchemaRegistry {
     }
   }
 
-  private getOrCreateEntry(componentType: string): ComponentSchemaEntry {
+    /**
+   * Functionality: Executes the method `getOrCreateEntry` for this module.
+   * Parameters:
+   * - componentType (string): input used by this method.
+   * Output: ComponentSchemaEntry.
+   */
+private getOrCreateEntry(componentType: string): ComponentSchemaEntry {
     let entry = this.components.get(componentType);
     if (!entry) {
       entry = {
@@ -186,3 +252,4 @@ export class ComponentSchemaRegistry {
     return entry;
   }
 }
+

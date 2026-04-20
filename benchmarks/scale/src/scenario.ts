@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: benchmarks\scale\src\scenario.ts implements graphe source behavior for this module.
+ */
 import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import { Engine, type EngineSystem, World } from "@graphe/runtime";
 import { performance } from "node:perf_hooks";
@@ -23,6 +26,12 @@ export interface ScaleScenarioResult {
   movementMatches: number;
 }
 
+/**
+ * Functionality: Executes the function `runScaleScenario` for this module.
+ * Parameters:
+ * - input (Partial<ScaleScenarioOptions>): input used by this function.
+ * Output: Promise<ScaleScenarioResult>.
+ */
 export async function runScaleScenario(input: Partial<ScaleScenarioOptions> = {}): Promise<ScaleScenarioResult> {
   const options: ScaleScenarioOptions = {
     entities: input.entities ?? 10000,
@@ -50,7 +59,14 @@ export async function runScaleScenario(input: Partial<ScaleScenarioOptions> = {}
   const movementSystem: EngineSystem = {
     name: "bench_movement",
     phase: "simulation",
-    run(simWorld, dt) {
+        /**
+     * Functionality: Executes the method `run` for this module.
+     * Parameters:
+     * - simWorld (unknown): input used by this method.
+     * - dt (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+run(simWorld, dt) {
       const matches = simWorld.queryEntities(["position", "velocity"]);
       for (const match of matches) {
         const position = match.components.position;
@@ -68,7 +84,13 @@ export async function runScaleScenario(input: Partial<ScaleScenarioOptions> = {}
     name: "bench_health",
     phase: "simulation",
     after: ["bench_movement"],
-    run(simWorld) {
+        /**
+     * Functionality: Executes the method `run` for this module.
+     * Parameters:
+     * - simWorld (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+run(simWorld) {
       const matches = simWorld.queryEntities(["health"]);
       for (const match of matches) {
         const health = match.components.health;
@@ -101,3 +123,4 @@ export async function runScaleScenario(input: Partial<ScaleScenarioOptions> = {}
     movementMatches
   };
 }
+

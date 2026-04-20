@@ -1,0 +1,40 @@
+{
+  "sequence": 3,
+  "nodes": [
+    {
+      "id": "ent_1",
+      "labels": [
+        "entity"
+      ],
+      "data": {
+        "kind": "entity",
+        "name": "telemetry_actor"
+      }
+    },
+    {
+      "id": "cmp_2",
+      "labels": [
+        "component",
+        "transform"
+      ],
+      "data": {
+        "kind": "component",
+        "componentType": "transform",
+        "payload": {
+          "x": 4,
+          "y": 2,
+          "z": 0
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_3",
+      "from": "ent_1",
+      "to": "cmp_2",
+      "type": "has_component",
+      "data": {}
+    }
+  ]
+}

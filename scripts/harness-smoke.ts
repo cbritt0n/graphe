@@ -1,7 +1,15 @@
-/// <reference types="node" />
+﻿/// <reference types="node" />
+/**
+ * Module overview: scripts\harness-smoke.ts implements graphe source behavior for this module.
+ */
 
 import { createTestWorld, runSimulationTicks, assert } from "../packages/test-harness/src/index";
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 async function main(): Promise<void> {
   const { world, engine } = createTestWorld({
     fixedDeltaTime: 1 / 30,

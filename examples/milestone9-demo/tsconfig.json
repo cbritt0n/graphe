@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "composite": true
+  },
+  "references": [
+    { "path": "../../packages/certification-pack" },
+    { "path": "../../packages/platform-abstraction" },
+    { "path": "../../packages/release-manager" },
+    { "path": "../../packages/security-audit" }
+  ],
+  "include": ["src/**/*"]
+}

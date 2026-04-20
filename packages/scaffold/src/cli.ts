@@ -1,8 +1,17 @@
+﻿/**
+ * Module overview: packages\scaffold\src\cli.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 
 type ScaffoldKind = "game" | "plugin" | "content-pack";
 
+/**
+ * Functionality: Executes the function `readFlag` for this module.
+ * Parameters:
+ * - flag (string): input used by this function.
+ * Output: string | undefined.
+ */
 function readFlag(flag: string): string | undefined {
   const index = process.argv.indexOf(flag);
   if (index === -1 || index + 1 >= process.argv.length) {
@@ -12,6 +21,12 @@ function readFlag(flag: string): string | undefined {
   return process.argv[index + 1];
 }
 
+/**
+ * Functionality: Executes the function `requireFlag` for this module.
+ * Parameters:
+ * - flag (string): input used by this function.
+ * Output: string.
+ */
 function requireFlag(flag: string): string {
   const value = readFlag(flag);
   if (!value) {
@@ -21,15 +36,34 @@ function requireFlag(flag: string): string {
   return value;
 }
 
+/**
+ * Functionality: Executes the function `writeFile` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * - content (string): input used by this function.
+ * Output: no value (void).
+ */
 function writeFile(filePath: string, content: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, content, "utf8");
 }
 
+/**
+ * Functionality: Executes the function `sanitizeName` for this module.
+ * Parameters:
+ * - input (string): input used by this function.
+ * Output: string.
+ */
 function sanitizeName(input: string): string {
   return input.trim().replace(/[^a-zA-Z0-9_-]/g, "-").toLowerCase();
 }
 
+/**
+ * Functionality: Executes the function `renderGamePackageJson` for this module.
+ * Parameters:
+ * - name (string): input used by this function.
+ * Output: string.
+ */
 function renderGamePackageJson(name: string): string {
   return JSON.stringify(
     {
@@ -50,6 +84,12 @@ function renderGamePackageJson(name: string): string {
   );
 }
 
+/**
+ * Functionality: Executes the function `renderGameMain` for this module.
+ * Parameters:
+ * - name (string): input used by this function.
+ * Output: string.
+ */
 function renderGameMain(name: string): string {
   return `import { InMemoryGraphStorage } from "@graphe/adapter-memory-graph";
 import { Engine, World } from "@graphe/runtime";
@@ -69,6 +109,12 @@ main().catch((error) => {
 `;
 }
 
+/**
+ * Functionality: Executes the function `renderPluginPackageJson` for this module.
+ * Parameters:
+ * - name (string): input used by this function.
+ * Output: string.
+ */
 function renderPluginPackageJson(name: string): string {
   return JSON.stringify(
     {
@@ -87,6 +133,12 @@ function renderPluginPackageJson(name: string): string {
   );
 }
 
+/**
+ * Functionality: Executes the function `renderPluginMain` for this module.
+ * Parameters:
+ * - name (string): input used by this function.
+ * Output: string.
+ */
 function renderPluginMain(name: string): string {
   return `import { definePlugin } from "@graphe/plugin-sdk";
 
@@ -109,6 +161,12 @@ export const plugin = definePlugin({
 `;
 }
 
+/**
+ * Functionality: Executes the function `renderContentPackPackageJson` for this module.
+ * Parameters:
+ * - name (string): input used by this function.
+ * Output: string.
+ */
 function renderContentPackPackageJson(name: string): string {
   return JSON.stringify(
     {
@@ -124,6 +182,13 @@ function renderContentPackPackageJson(name: string): string {
   );
 }
 
+/**
+ * Functionality: Executes the function `scaffoldGame` for this module.
+ * Parameters:
+ * - targetRoot (string): input used by this function.
+ * - name (string): input used by this function.
+ * Output: no value (void).
+ */
 function scaffoldGame(targetRoot: string, name: string): void {
   writeFile(path.join(targetRoot, "package.json"), `${renderGamePackageJson(name)}\n`);
   writeFile(
@@ -144,6 +209,13 @@ function scaffoldGame(targetRoot: string, name: string): void {
   writeFile(path.join(targetRoot, "src", "main.ts"), renderGameMain(name));
 }
 
+/**
+ * Functionality: Executes the function `scaffoldPlugin` for this module.
+ * Parameters:
+ * - targetRoot (string): input used by this function.
+ * - name (string): input used by this function.
+ * Output: no value (void).
+ */
 function scaffoldPlugin(targetRoot: string, name: string): void {
   writeFile(path.join(targetRoot, "package.json"), `${renderPluginPackageJson(name)}\n`);
   writeFile(
@@ -164,6 +236,13 @@ function scaffoldPlugin(targetRoot: string, name: string): void {
   writeFile(path.join(targetRoot, "src", "index.ts"), renderPluginMain(name));
 }
 
+/**
+ * Functionality: Executes the function `scaffoldContentPack` for this module.
+ * Parameters:
+ * - targetRoot (string): input used by this function.
+ * - name (string): input used by this function.
+ * Output: no value (void).
+ */
 function scaffoldContentPack(targetRoot: string, name: string): void {
   writeFile(path.join(targetRoot, "package.json"), `${renderContentPackPackageJson(name)}\n`);
   writeFile(
@@ -180,6 +259,11 @@ function scaffoldContentPack(targetRoot: string, name: string): void {
   );
 }
 
+/**
+ * Functionality: Executes the function `main` for this module.
+ * Parameters: none.
+ * Output: no value (void).
+ */
 function main(): void {
   const kind = (readFlag("--kind") ?? "game") as ScaffoldKind;
   const rawName = requireFlag("--name");
@@ -209,3 +293,4 @@ try {
   console.error(error);
   process.exitCode = 1;
 }
+

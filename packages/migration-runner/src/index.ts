@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\migration-runner\src\index.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { GraphSnapshot } from "@graphe/core";
@@ -20,19 +23,44 @@ export interface SceneMigrationResult {
   migratedNodes: number;
 }
 
+/**
+ * Functionality: Executes the function `loadSnapshot` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * Output: GraphSnapshot.
+ */
 export function loadSnapshot(filePath: string): GraphSnapshot {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as GraphSnapshot;
 }
 
+/**
+ * Functionality: Executes the function `saveSnapshot` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * - snapshot (GraphSnapshot): input used by this function.
+ * Output: no value (void).
+ */
 export function saveSnapshot(filePath: string, snapshot: GraphSnapshot): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, JSON.stringify(snapshot, null, 2), "utf8");
 }
 
+/**
+ * Functionality: Executes the function `loadMigrationPlan` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * Output: MigrationPlan.
+ */
 export function loadMigrationPlan(filePath: string): MigrationPlan {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as MigrationPlan;
 }
 
+/**
+ * Functionality: Executes the function `applyPlanToRegistry` for this module.
+ * Parameters:
+ * - plan (MigrationPlan): input used by this function.
+ * Output: ComponentSchemaRegistry.
+ */
 function applyPlanToRegistry(plan: MigrationPlan): ComponentSchemaRegistry {
   const registry = new ComponentSchemaRegistry();
 
@@ -68,6 +96,13 @@ function applyPlanToRegistry(plan: MigrationPlan): ComponentSchemaRegistry {
   return registry;
 }
 
+/**
+ * Functionality: Executes the function `runSnapshotMigration` for this module.
+ * Parameters:
+ * - snapshot (GraphSnapshot): input used by this function.
+ * - plan (MigrationPlan): input used by this function.
+ * Output: SceneMigrationResult.
+ */
 export function runSnapshotMigration(snapshot: GraphSnapshot, plan: MigrationPlan): SceneMigrationResult {
   const registry = applyPlanToRegistry(plan);
   const migrated = registry.migrateSnapshot(snapshot);
@@ -85,3 +120,4 @@ export function runSnapshotMigration(snapshot: GraphSnapshot, plan: MigrationPla
     migratedNodes
   };
 }
+

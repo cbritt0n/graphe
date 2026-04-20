@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\rendering-hooks\src\index.ts implements graphe source behavior for this module.
+ */
 import type { EngineSystem, World } from "@graphe/runtime";
 
 export interface RenderFrameContext {
@@ -26,7 +29,13 @@ export interface RenderBackend {
 export class RenderHookRegistry {
   private readonly backends = new Map<string, RenderBackend>();
 
-  register(backend: RenderBackend): void {
+    /**
+   * Functionality: Executes the method `register` for this module.
+   * Parameters:
+   * - backend (RenderBackend): input used by this method.
+   * Output: no value (void).
+   */
+register(backend: RenderBackend): void {
     if (this.backends.has(backend.name)) {
       throw new Error(`Render backend ${backend.name} is already registered.`);
     }
@@ -34,7 +43,13 @@ export class RenderHookRegistry {
     this.backends.set(backend.name, backend);
   }
 
-  get(name: string): RenderBackend {
+    /**
+   * Functionality: Executes the method `get` for this module.
+   * Parameters:
+   * - name (string): input used by this method.
+   * Output: RenderBackend.
+   */
+get(name: string): RenderBackend {
     const backend = this.backends.get(name);
     if (!backend) {
       throw new Error(`Render backend ${name} is not registered.`);
@@ -43,11 +58,22 @@ export class RenderHookRegistry {
     return backend;
   }
 
-  list(): RenderBackend[] {
+    /**
+   * Functionality: Executes the method `list` for this module.
+   * Parameters: none.
+   * Output: RenderBackend[].
+   */
+list(): RenderBackend[] {
     return Array.from(this.backends.values()).sort((left, right) => left.name.localeCompare(right.name));
   }
 }
 
+/**
+ * Functionality: Executes the function `collectRenderNodes` for this module.
+ * Parameters:
+ * - world (World): input used by this function.
+ * Output: RenderNode[].
+ */
 export function collectRenderNodes(world: World): RenderNode[] {
   const spriteEntities = world.queryEntities(["transform", "sprite"]);
   const meshEntities = world.queryEntities(["transform", "mesh", "material"]);
@@ -80,6 +106,12 @@ export function collectRenderNodes(world: World): RenderNode[] {
   return Array.from(nodes.values());
 }
 
+/**
+ * Functionality: Executes the function `createRenderingSystem` for this module.
+ * Parameters:
+ * - options ({ backend: RenderBackend; name?: string; }): input used by this function.
+ * Output: EngineSystem.
+ */
 export function createRenderingSystem(options: {
   backend: RenderBackend;
   name?: string;
@@ -87,7 +119,15 @@ export function createRenderingSystem(options: {
   return {
     name: options.name ?? `render_${options.backend.name}`,
     phase: "presentation",
-    async run(world, dt, context) {
+        /**
+     * Functionality: Executes the method `run` for this module.
+     * Parameters:
+     * - world (unknown): input used by this method.
+     * - dt (unknown): input used by this method.
+     * - context (unknown): input used by this method.
+     * Output: the value inferred by implementation.
+     */
+async run(world, dt, context) {
       const frameContext: RenderFrameContext = {
         frameIndex: context.frameIndex,
         simulatedTimeSeconds: context.simulatedTimeSeconds,
@@ -113,8 +153,16 @@ export function createRenderingSystem(options: {
 export class ConsoleRenderBackend implements RenderBackend {
   readonly name = "console";
 
-  async draw(node: RenderNode, context: RenderFrameContext): Promise<void> {
+    /**
+   * Functionality: Executes the method `draw` for this module.
+   * Parameters:
+   * - node (RenderNode): input used by this method.
+   * - context (RenderFrameContext): input used by this method.
+   * Output: no value (void).
+   */
+async draw(node: RenderNode, context: RenderFrameContext): Promise<void> {
     const kind = node.mesh ? "mesh" : node.sprite ? "sprite" : "unknown";
     console.log(`render frame=${context.frameIndex} entity=${node.entityId} kind=${kind}`);
   }
 }
+

@@ -1,3 +1,6 @@
+﻿/**
+ * Module overview: packages\api-stability\src\index.ts implements graphe source behavior for this module.
+ */
 import * as fs from "node:fs";
 
 export type ApiStabilityTier = "experimental" | "stable" | "lts";
@@ -18,10 +21,22 @@ export interface ApiStabilityReport {
   warnings: string[];
 }
 
+/**
+ * Functionality: Executes the function `loadApiStabilityPolicy` for this module.
+ * Parameters:
+ * - filePath (string): input used by this function.
+ * Output: ApiStabilityPolicy.
+ */
 export function loadApiStabilityPolicy(filePath: string): ApiStabilityPolicy {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as ApiStabilityPolicy;
 }
 
+/**
+ * Functionality: Executes the function `evaluateApiStabilityPolicy` for this module.
+ * Parameters:
+ * - policy (ApiStabilityPolicy): input used by this function.
+ * Output: ApiStabilityReport.
+ */
 export function evaluateApiStabilityPolicy(policy: ApiStabilityPolicy): ApiStabilityReport {
   const warnings: string[] = [];
 
@@ -48,6 +63,12 @@ export function evaluateApiStabilityPolicy(policy: ApiStabilityPolicy): ApiStabi
   };
 }
 
+/**
+ * Functionality: Executes the function `assertApiStabilityPolicy` for this module.
+ * Parameters:
+ * - policy (ApiStabilityPolicy): input used by this function.
+ * Output: ApiStabilityReport.
+ */
 export function assertApiStabilityPolicy(policy: ApiStabilityPolicy): ApiStabilityReport {
   const report = evaluateApiStabilityPolicy(policy);
   if (!report.valid) {
@@ -56,3 +77,4 @@ export function assertApiStabilityPolicy(policy: ApiStabilityPolicy): ApiStabili
 
   return report;
 }
+
